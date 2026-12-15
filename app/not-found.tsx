@@ -1,0 +1,3 @@
+import Link from "next/link";
+import "./globals.css";
+export default function NotFound(){return <main className="section section-dark" style={{minHeight:"100vh",display:"grid",placeItems:"center",textAlign:"center"}}><div className="container"><span className="eyebrow">404 · Page not found</span><h1 style={{fontFamily:"var(--display)",fontSize:"clamp(44px,8vw,88px)",lineHeight:1,letterSpacing:"-.05em",margin:"20px 0"}}>This page isn’t here.</h1><p style={{color:"var(--muted)",marginBottom:28}}>The address may have changed, or the page may no longer exist.</p><Link href="/" className="button button-orange">Return to Duotek Software <span aria-hidden="true">→</span></Link></div></main>}
