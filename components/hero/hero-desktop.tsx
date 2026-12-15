@@ -1,5 +1,5 @@
 import type { RefObject } from "react";
-import { IPadDevice, IPhoneDevice, MacBookDevice } from "@/components/hero/device-frames";
+import { MobileSurface, OpsSurface, WebsiteSurface } from "@/components/hero/device-frames";
 import {
   AlcoveDesktopScreen,
   ObjectsMobileScreen,
@@ -8,56 +8,55 @@ import {
 
 interface HeroDesktopStageProps {
   canvasRef: RefObject<HTMLDivElement | null>;
-  anchorIpadRef: RefObject<HTMLDivElement | null>;
-  anchorMacbookRef: RefObject<HTMLDivElement | null>;
-  anchorIphoneRef: RefObject<HTMLDivElement | null>;
-  motionIpadRef: RefObject<HTMLDivElement | null>;
-  motionMacbookRef: RefObject<HTMLDivElement | null>;
-  motionIphoneRef: RefObject<HTMLDivElement | null>;
+  anchorOpsRef: RefObject<HTMLDivElement | null>;
+  anchorWebRef: RefObject<HTMLDivElement | null>;
+  anchorMobRef: RefObject<HTMLDivElement | null>;
+  motionOpsRef: RefObject<HTMLDivElement | null>;
+  motionWebRef: RefObject<HTMLDivElement | null>;
+  motionMobRef: RefObject<HTMLDivElement | null>;
 }
 
 /**
- * Desktop & Tablet composition (>= 768px):
- * Strict 3-layer isolation per showcase item:
- * 1) .hero-d-slot (responsive CSS positioning & dimensions)
- * 2) .hero-d-motion (GSAP scroll-driven transforms only)
- * 3) Device hardware shell + interior UI screen
+ * Desktop & Tablet floating surfaces composition (>= 768px):
+ * 1) .hero-d-slot (normalized layout anchors & dimensions)
+ * 2) .hero-d-motion (GSAP coordinated ScrollTrigger transforms)
+ * 3) Architectural 3D floating surfaces preserving 16:10, 4:3, and 9:19 UI ratios
  */
 export function HeroDesktopStage({
   canvasRef,
-  anchorIpadRef,
-  anchorMacbookRef,
-  anchorIphoneRef,
-  motionIpadRef,
-  motionMacbookRef,
-  motionIphoneRef,
+  anchorOpsRef,
+  anchorWebRef,
+  anchorMobRef,
+  motionOpsRef,
+  motionWebRef,
+  motionMobRef,
 }: HeroDesktopStageProps) {
   return (
     <div ref={canvasRef} className="hero-d-canvas" aria-hidden="true">
-      {/* Upper-center/right slot — Apple iPad Pro (Operations Console) */}
-      <div ref={anchorIpadRef} className="hero-d-slot hero-d-slot-ipad">
-        <div ref={motionIpadRef} className="hero-d-motion hero-d-motion-ipad">
-          <IPadDevice>
+      {/* Upper-right floating surface — Business Software Operations Console */}
+      <div ref={anchorOpsRef} className="hero-d-slot hero-d-slot-ops">
+        <div ref={motionOpsRef} className="hero-d-motion hero-d-motion-ops">
+          <OpsSurface>
             <OpsDesktopScreen />
-          </IPadDevice>
+          </OpsSurface>
         </div>
       </div>
 
-      {/* Lower-middle/right slot — Apple MacBook Pro (The Alcove Website) */}
-      <div ref={anchorMacbookRef} className="hero-d-slot hero-d-slot-macbook">
-        <div ref={motionMacbookRef} className="hero-d-motion hero-d-motion-macbook">
-          <MacBookDevice>
+      {/* Lower-center floating surface — The Alcove Flagship Website */}
+      <div ref={anchorWebRef} className="hero-d-slot hero-d-slot-web">
+        <div ref={motionWebRef} className="hero-d-motion hero-d-motion-web">
+          <WebsiteSurface>
             <AlcoveDesktopScreen />
-          </MacBookDevice>
+          </WebsiteSurface>
         </div>
       </div>
 
-      {/* Front-right foreground slot — Apple iPhone 16 Pro (Objects Storefront) */}
-      <div ref={anchorIphoneRef} className="hero-d-slot hero-d-slot-iphone">
-        <div ref={motionIphoneRef} className="hero-d-motion hero-d-motion-iphone">
-          <IPhoneDevice>
+      {/* Front-right foreground floating surface — Objects Mobile App */}
+      <div ref={anchorMobRef} className="hero-d-slot hero-d-slot-mob">
+        <div ref={motionMobRef} className="hero-d-motion hero-d-motion-mob">
+          <MobileSurface>
             <ObjectsMobileScreen />
-          </IPhoneDevice>
+          </MobileSurface>
         </div>
       </div>
     </div>

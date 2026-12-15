@@ -530,11 +530,11 @@ html,body{overflow-x:clip}
 }
 
 /* =========================================================
-   HERO — LAYERED RESPONSIVE APPLE HARDWARE ARCHITECTURE
+   HERO — COORDINATED FLOATING SURFACES & OVERSIZED EDITORIAL
    ========================================================= */
 .hero-campaign {
   position: relative;
-  height: 235vh;
+  height: 195vh;
   background: #151515;
   color: #F4F2EE;
 }
@@ -555,9 +555,9 @@ html,body{overflow-x:clip}
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-block: clamp(88px, 10vh, 108px) clamp(18px, 2.5vh, 28px);
+  padding-block: clamp(86px, 9.5vh, 106px) clamp(18px, 2.4vh, 26px);
   background:
-    radial-gradient(circle at 68% 45%, rgba(239, 91, 36, 0.13) 0%, rgba(239, 91, 36, 0.03) 38%, transparent 66%),
+    radial-gradient(circle at 66% 42%, rgba(239, 91, 36, 0.14) 0%, rgba(239, 91, 36, 0.03) 38%, transparent 66%),
     #151515;
 }
 
@@ -571,31 +571,32 @@ html,body{overflow-x:clip}
   pointer-events: none;
 }
 
-/* Shared Editorial Column (Isolated from hardware canvas anchors) */
+/* Editorial Typography: Upper-left oversized BUILD DIFFERENT. extending 65-75% across canvas */
 .hero-layout-grid {
   position: relative;
-  z-index: 12;
-  margin-block: auto;
+  z-index: 6;
+  margin-block: 0 auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  pointer-events: none;
 }
 
 .hero-editorial-stack {
   width: 100%;
-  max-width: min(41%, 540px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(16px, 2.6vh, 28px);
+  gap: clamp(12px, 2vh, 22px);
+  pointer-events: none;
 }
 
 .hero-studio-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 10px;
-  border: 1px solid rgba(239, 91, 36, 0.34);
-  background: rgba(239, 91, 36, 0.07);
+  padding: 5px 11px;
+  border: 1px solid rgba(239, 91, 36, 0.36);
+  background: rgba(239, 91, 36, 0.08);
   border-radius: 999px;
   font: 500 9.5px/1 var(--mono);
   letter-spacing: 0.14em;
@@ -616,11 +617,11 @@ html,body{overflow-x:clip}
 .hero-build-different span {
   display: block;
   font-family: "Mona Sans Variable", "Mona Sans", Impact, sans-serif;
-  font-stretch: 75%;
+  font-stretch: 94%;
   font-weight: 900;
-  font-size: clamp(54px, min(8.6vw, 13.8vh), 152px);
-  line-height: 0.81;
-  letter-spacing: -0.045em;
+  font-size: clamp(88px, min(14.6vw, 24vh), 248px);
+  line-height: 0.82;
+  letter-spacing: -0.025em;
   color: #F4F2EE;
   text-shadow: 0 14px 38px rgba(0, 0, 0, 0.52);
 }
@@ -630,14 +631,18 @@ html,body{overflow-x:clip}
 }
 
 .hero-commercial-lockup {
-  max-width: 420px;
+  position: relative;
+  z-index: 14;
+  max-width: min(440px, 37vw);
+  pointer-events: auto;
   will-change: transform, opacity;
+  margin-top: clamp(4px, 1vh, 14px);
 }
 
 .hero-claim-line {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(20px, min(2vw, 3.2vh), 30px);
+  font-size: clamp(20px, min(2.05vw, 3.2vh), 31px);
   line-height: 1.08;
   letter-spacing: -0.04em;
   margin: 0 0 10px;
@@ -689,7 +694,7 @@ html,body{overflow-x:clip}
 .hero-btn-outline {
   border: 1px solid rgba(244, 242, 238, 0.32);
   color: #F4F2EE;
-  background: rgba(21, 21, 21, 0.52);
+  background: rgba(21, 21, 21, 0.56);
 }
 
 .hero-btn-outline:hover {
@@ -743,7 +748,7 @@ html,body{overflow-x:clip}
 }
 
 /* =========================================================
-   LAYER 1 + LAYER 2: DESKTOP & TABLET HARDWARE STAGE (>= 768px)
+   DESKTOP & TABLET COMPOSITION (>= 768px)
    ========================================================= */
 .hero-m-canvas {
   display: none;
@@ -751,8 +756,8 @@ html,body{overflow-x:clip}
 
 .hero-d-canvas {
   position: absolute;
-  inset: clamp(78px, 9.5vh, 96px) clamp(24px, 3vw, 48px) clamp(28px, 3.8vh, 44px);
-  z-index: 5;
+  inset: clamp(78px, 9.2vh, 96px) clamp(24px, 3vw, 48px) clamp(24px, 3.6vh, 42px);
+  z-index: 8;
   perspective: 1800px;
   transform-style: preserve-3d;
   pointer-events: none;
@@ -770,425 +775,147 @@ html,body{overflow-x:clip}
   will-change: transform, opacity;
 }
 
-/* Desktop (>= 1024px): iPad upper-center/right, MacBook lower-middle/right, iPhone front-right */
-.hero-d-slot-ipad {
-  left: 44.5%;
+/* Desktop State A: Operations upper-right, Website lower-center, Mobile front-right */
+.hero-d-slot-ops {
+  right: 2.5%;
   top: 2%;
-  width: min(34.5%, 455px, 56vh);
+  width: min(33.5%, 455px, 56vh);
   z-index: 4;
 }
 
-.hero-d-slot-macbook {
-  left: 39.5%;
+.hero-d-slot-web {
+  left: 42%;
   bottom: 2%;
-  width: min(41%, 540px, 72vh);
-  z-index: 6;
+  width: min(38%, 510px, 64vh);
+  z-index: 7;
 }
 
-.hero-d-slot-iphone {
-  right: 2.5%;
-  bottom: 11%;
-  width: min(14%, 190px, 23vh);
+.hero-d-slot-mob {
+  right: 2%;
+  bottom: 9%;
+  width: min(14%, 192px, 25vh);
   z-index: 9;
 }
 
-.hero-d-motion-ipad {
-  transform: translate3d(0, 0, -45px) rotate(-2deg) rotateY(-10deg) rotateX(5deg);
+.hero-d-motion-ops {
+  transform: translate3d(0, 0, -40px) rotate(-2deg) rotateY(-10deg) rotateX(5deg);
 }
 
-.hero-d-motion-macbook {
+.hero-d-motion-web {
   transform: translate3d(0, 0, 35px) rotate(1.2deg) rotateY(-6deg) rotateX(4deg);
 }
 
-.hero-d-motion-iphone {
-  transform: translate3d(0, 0, 105px) rotate(3deg) rotateY(-9deg) rotateX(4deg);
+.hero-d-motion-mob {
+  transform: translate3d(0, 0, 95px) rotate(3deg) rotateY(-9deg) rotateX(3.5deg);
 }
 
 /* =========================================================
-   LAYER 3: REALISTIC APPLE HARDWARE CHASSIS GEOMETRY
+   ARCHITECTURAL FLOATING DIGITAL SURFACES (No bulky hardware frames)
    ========================================================= */
-.hw-device {
+.surface-frame {
   position: relative;
   width: 100%;
+  border-radius: 10px;
 }
 
-/* --- Apple MacBook Pro (16:10 landscape Retina screen + aluminum keyboard body) --- */
-.hw-macbook {
-  filter: drop-shadow(0 38px 48px rgba(0, 0, 0, 0.72)) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.52));
-}
-
-.hw-mbp-lid {
-  position: relative;
-  width: 90%;
-  margin-inline: auto;
-  padding: 1.6% 1.6% 2.4%;
-  border-radius: 12px 12px 3px 3px;
-  background: linear-gradient(155deg, #393b42 0%, #191a1e 50%, #0e0f11 100%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.9);
-}
-
-.hw-mbp-bezel {
-  position: relative;
-  background: #08090b;
-  border-radius: 8px 8px 2px 2px;
-  padding: 2px;
-}
-
-.hw-mbp-notch {
+.surface-edge {
   position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 12%;
-  height: 10px;
-  background: #08090b;
-  border-radius: 0 0 5px 5px;
-  z-index: 4;
-  display: grid;
-  place-items: center;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.32),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.35);
 }
 
-.hw-mbp-lens {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #5c83be, #090b10 76%);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+.surface-website {
+  padding: 2px;
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.92) 0%, rgba(214, 208, 198, 0.65) 55%, rgba(160, 154, 144, 0.5) 100%);
+  box-shadow:
+    2px 3px 0 #cfc9be,
+    4px 5px 0 #1f1e1b,
+    0 36px 76px -12px rgba(0, 0, 0, 0.8),
+    0 14px 32px -8px rgba(0, 0, 0, 0.55);
 }
 
-.hw-mbp-screen {
+.surface-ops {
+  padding: 2px;
+  border-radius: 11px;
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.28) 0%, rgba(239, 91, 36, 0.22) 38%, rgba(255, 255, 255, 0.08) 100%);
+  box-shadow:
+    2px 3px 0 #26282e,
+    4px 5px 0 #0c0d0f,
+    0 34px 72px -12px rgba(0, 0, 0, 0.82),
+    0 14px 30px -8px rgba(0, 0, 0, 0.58);
+}
+
+.surface-mobile {
+  padding: 2px;
+  border-radius: 16px;
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.34) 0%, rgba(239, 91, 36, 0.38) 44%, rgba(255, 255, 255, 0.1) 100%);
+  box-shadow:
+    2px 3px 0 #25262c,
+    4px 5px 0 #0a0b0d,
+    0 38px 78px -12px rgba(0, 0, 0, 0.86),
+    0 16px 36px -8px rgba(0, 0, 0, 0.62);
+}
+
+.surface-viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 6px;
   overflow: hidden;
+  border-radius: 8px;
+}
+
+.surface-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.14) 0%, transparent 38%, rgba(0, 0, 0, 0.08) 100%);
+  z-index: 4;
+}
+
+.surface-viewport-web {
+  aspect-ratio: 16 / 10;
   background: #F4F2EE;
   color: #151515;
 }
 
-.hw-mbp-screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(132deg, rgba(255, 255, 255, 0.18) 0%, transparent 40%, rgba(0, 0, 0, 0.04) 100%);
-}
-
-.hw-mbp-body {
-  position: relative;
-  width: 100%;
-  margin-top: -1px;
-}
-
-.hw-mbp-hinge {
-  width: 82%;
-  height: 4px;
-  margin-inline: auto;
-  background: linear-gradient(180deg, #070809 0%, #24262b 65%, #121316 100%);
-}
-
-.hw-mbp-deck {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 100 / 16.5;
-  padding: 2.2% 7% 2%;
-  background: linear-gradient(180deg, #2d2f35 0%, #23252a 68%, #1a1b20 100%);
-  clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  display: grid;
-  grid-template-columns: 6% 1fr 6%;
-  grid-template-rows: 1fr 29%;
-  gap: 12% 3%;
-  align-items: stretch;
-}
-
-.hw-mbp-speaker {
-  border-radius: 2px;
-  background: radial-gradient(circle, rgba(10, 11, 13, 0.85) 1px, transparent 1.2px);
-  background-size: 3px 3px;
-  opacity: 0.72;
-}
-
-.hw-mbp-keyboard {
-  display: grid;
-  gap: 2px;
-  padding: 2px 3px;
-  background: #0e0f12;
-  border-radius: 2px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
-}
-
-.hw-mbp-keyboard span {
-  display: block;
-  border-radius: 1px;
-  background: repeating-linear-gradient(
-    to right,
-    #25272d 0px,
-    #25272d 12px,
-    #0b0c0f 12px,
-    #0b0c0f 14px
-  );
-}
-
-.hw-mbp-keyboard span.is-spacebar {
-  background: linear-gradient(
-    to right,
-    #25272d 0%,
-    #25272d 28%,
-    #0b0c0f 28%,
-    #0b0c0f 29.5%,
-    #25272d 29.5%,
-    #25272d 70.5%,
-    #0b0c0f 70.5%,
-    #0b0c0f 72%,
-    #25272d 72%,
-    #25272d 100%
-  );
-}
-
-.hw-mbp-trackpad {
-  grid-column: 2;
-  width: 34%;
-  justify-self: center;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #25272c, #2b2d33);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-}
-
-.hw-mbp-lip {
-  position: relative;
-  height: 7px;
-  background: linear-gradient(90deg, #1d1e23 0%, #43454d 16%, #2e3036 50%, #43454d 84%, #191a1f 100%);
-  border-radius: 0 0 8px 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.75);
-}
-
-.hw-mbp-lip::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 15%;
-  height: 4px;
-  background: #131417;
-  border-radius: 0 0 4px 4px;
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.85);
-}
-
-/* --- Apple iPad Pro (4:3 landscape metallic tablet) --- */
-.hw-ipad {
-  position: relative;
-  padding: 2.3%;
-  border-radius: 17px;
-  background: linear-gradient(148deg, #35373e 0%, #191a1e 50%, #0d0e10 100%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
-    2px 3px 0 #1e1f23,
-    4px 5px 0 #0d0e10,
-    0 36px 76px -14px rgba(0, 0, 0, 0.82);
-}
-
-.hw-ipad-btn {
-  position: absolute;
-  background: linear-gradient(90deg, #43454d, #222328);
-  pointer-events: none;
-}
-
-.hw-ipad-btn-power {
-  top: -2.5px;
-  left: 22px;
-  width: 24px;
-  height: 2.5px;
-  border-radius: 2px 2px 0 0;
-}
-
-.hw-ipad-btn-vol1 {
-  top: 22px;
-  right: -2.5px;
-  width: 2.5px;
-  height: 18px;
-  border-radius: 0 2px 2px 0;
-}
-
-.hw-ipad-btn-vol2 {
-  top: 45px;
-  right: -2.5px;
-  width: 2.5px;
-  height: 18px;
-  border-radius: 0 2px 2px 0;
-}
-
-.hw-ipad-bezel {
-  position: relative;
-  padding: 2px;
-  border-radius: 12px;
-  background: #08090a;
-}
-
-.hw-ipad-camera {
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 18px;
-  height: 4px;
-  display: grid;
-  place-items: center;
-  z-index: 3;
-}
-
-.hw-ipad-camera i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #5b78a8, #0a0c10 74%);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
-}
-
-.hw-ipad-screen {
-  position: relative;
-  width: 100%;
+.surface-viewport-ops {
   aspect-ratio: 4 / 3;
-  border-radius: 10px;
-  overflow: hidden;
+  border-radius: 9px;
   background: #141619;
   color: #F4F2EE;
 }
 
-.hw-ipad-screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(132deg, rgba(255, 255, 255, 0.11) 0%, transparent 42%, rgba(0, 0, 0, 0.14) 100%);
-}
-
-/* --- Apple iPhone 16 Pro (9:19.2 Space Black Titanium portrait hardware shell) --- */
-.hw-iphone {
-  position: relative;
-  padding: 3.4%;
-  border-radius: 15% / 7.5%;
-  background: linear-gradient(148deg, #494b53 0%, #1d1e22 48%, #0f1012 100%);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #F4F2EE;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.34),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.65),
-    2px 3px 0 #232429,
-    4px 5px 0 #0e0f11,
-    0 36px 76px -12px rgba(0, 0, 0, 0.86),
-    0 14px 32px -8px rgba(0, 0, 0, 0.62);
-}
-
-.hw-iphone-btn {
-  position: absolute;
-  background: linear-gradient(180deg, #52545c, #24262b);
-  pointer-events: none;
-}
-
-.hw-iphone-btn-action {
-  left: -2.5px;
-  top: 15%;
-  width: 2.5px;
-  height: 3.5%;
-  border-radius: 2px 0 0 2px;
-}
-
-.hw-iphone-btn-volup {
-  left: -2.5px;
-  top: 22%;
-  width: 2.5px;
-  height: 6%;
-  border-radius: 2px 0 0 2px;
-}
-
-.hw-iphone-btn-voldown {
-  left: -2.5px;
-  top: 30%;
-  width: 2.5px;
-  height: 6%;
-  border-radius: 2px 0 0 2px;
-}
-
-.hw-iphone-btn-power {
-  right: -2.5px;
-  top: 25%;
-  width: 2.5px;
-  height: 9%;
-  border-radius: 0 2px 2px 0;
-}
-
-.hw-iphone-bezel {
-  position: relative;
-  border-radius: 13% / 6.5%;
-  background: #070809;
-  padding: 2px;
-}
-
-.hw-iphone-screen {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 9 / 19.2;
-  border-radius: 12% / 6%;
-  overflow: hidden;
+.surface-viewport-mobile {
+  aspect-ratio: 9 / 19;
+  border-radius: 14px;
   background: #141517;
+  color: #F4F2EE;
   display: flex;
   flex-direction: column;
 }
 
-.hw-iphone-screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 36%, rgba(0, 0, 0, 0.12) 100%);
-  z-index: 4;
-}
-
-.hw-iphone-statusbar {
+.surface-mob-statusbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 5% 8% 3%;
   font: 600 clamp(7px, 0.65vw, 9.5px)/1 var(--sans);
-  color: #F4F2EE;
   position: relative;
   z-index: 2;
 }
 
-.hw-iphone-island {
-  width: 29%;
-  height: 9px;
-  border-radius: 999px;
-  background: #050607;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: 3px;
-}
-
-.hw-iphone-island i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #5b7eb8, #0b0d14 76%);
-}
-
-.hw-iphone-signals {
+.surface-mob-signals {
   display: flex;
   align-items: center;
   gap: 2.5px;
 }
 
-.hw-iphone-signals i {
+.surface-mob-signals i {
   display: block;
   width: 3px;
   height: 3px;
@@ -1196,56 +923,53 @@ html,body{overflow-x:clip}
   background: rgba(244, 242, 238, 0.78);
 }
 
-.hw-iphone-signals i:last-child {
+.surface-mob-signals i:last-child {
   width: 10px;
   height: 4.5px;
   border-radius: 1.5px;
   background: #EF5B24;
 }
 
-.hw-iphone-content {
+.surface-mob-body {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
 }
 
-.hw-iphone-homebar {
+.surface-mob-indicator {
   width: 34%;
   height: 2.5px;
   border-radius: 999px;
-  background: rgba(244, 242, 238, 0.55);
+  background: rgba(244, 242, 238, 0.52);
   margin: 2px auto 4%;
   position: relative;
   z-index: 2;
 }
 
-/* White screen variant on mobile Alcove site adjusts status bar text dark cleanly */
-.hw-iphone-screen:has(.screen-alcove-mobile) {
+/* White variant mobile website keeps dark status ink cleanly */
+.surface-viewport-mobile:has(.screen-alcove-mobile) {
   background: #F4F2EE;
-}
-
-.hw-iphone-screen:has(.screen-alcove-mobile) .hw-iphone-statusbar {
   color: #151515;
 }
 
-.hw-iphone-screen:has(.screen-alcove-mobile) .hw-iphone-signals i {
+.surface-viewport-mobile:has(.screen-alcove-mobile) .surface-mob-signals i {
   background: rgba(21, 21, 21, 0.65);
 }
 
-.hw-iphone-screen:has(.screen-alcove-mobile) .hw-iphone-signals i:last-child {
+.surface-viewport-mobile:has(.screen-alcove-mobile) .surface-mob-signals i:last-child {
   background: #EF5B24;
 }
 
-.hw-iphone-screen:has(.screen-alcove-mobile) .hw-iphone-homebar {
-  background: rgba(21, 21, 21, 0.42);
+.surface-viewport-mobile:has(.screen-alcove-mobile) .surface-mob-indicator {
+  background: rgba(21, 21, 21, 0.38);
 }
 
 /* =========================================================
-   INTERIOR SCREEN CONTENT (Contained within strict screen aspect ratios)
+   INTERIOR SCREEN CONTENT
    ========================================================= */
 
-/* 1. The Alcove Desktop Screen (16:10 MacBook display) */
+/* 1. The Alcove Desktop Screen (16:10) */
 .screen-alcove-desktop {
   height: 100%;
   display: flex;
@@ -1307,7 +1031,7 @@ html,body{overflow-x:clip}
 .ui-web-hero-copy strong {
   display: block;
   font-family: var(--display);
-  font-size: clamp(11.5px, 1.4vw, 22px);
+  font-size: clamp(12px, 1.45vw, 22px);
   line-height: 1.04;
   letter-spacing: -0.035em;
   margin-bottom: 5px;
@@ -1368,7 +1092,7 @@ html,body{overflow-x:clip}
   color: rgba(21, 21, 21, 0.72);
 }
 
-/* 2. Operations Console Desktop Screen (4:3 iPad Pro display) */
+/* 2. Operations Console Desktop Screen (4:3) */
 .ui-dash-shell {
   display: grid;
   grid-template-columns: 24% 1fr;
@@ -1526,7 +1250,7 @@ html,body{overflow-x:clip}
   font-weight: 600;
 }
 
-/* 3. iPhone App Container Screens (fits 9:19.2 at any width 96px..190px) */
+/* 3. Mobile Surface Screens (9:19 portrait) */
 .screen-iphone-app {
   flex: 1;
   min-height: 0;
@@ -1691,7 +1415,7 @@ html,body{overflow-x:clip}
   font-weight: 650;
 }
 
-/* Genuine Mobile Website iPhone Screen (screen-alcove-mobile) */
+/* Genuine Mobile Website Surface (screen-alcove-mobile) */
 .screen-alcove-mobile {
   background: #F4F2EE;
   color: #151515;
@@ -1793,7 +1517,7 @@ html,body{overflow-x:clip}
   color: rgba(21, 21, 21, 0.65);
 }
 
-/* Genuine Mobile Software iPhone Screen (screen-ops-mobile) */
+/* Genuine Mobile Software Surface (screen-ops-mobile) */
 .screen-ops-mobile {
   padding: 2% 7% 4%;
 }
@@ -1895,40 +1619,46 @@ html,body{overflow-x:clip}
    TABLET BREAKPOINT (768px - 1023px)
    ========================================================= */
 @media (min-width: 768px) and (max-width: 1023px) {
+  .hero-campaign {
+    height: 185vh;
+  }
+
   .hero-sticky-stage {
-    padding-block: 84px 20px;
+    padding-block: 82px 20px;
   }
 
   .hero-layout-grid {
-    margin-block: 14px auto;
+    margin-block: 10px auto;
   }
 
   .hero-editorial-stack {
-    max-width: 47%;
-    gap: 14px;
+    gap: 16px;
   }
 
   .hero-build-different span {
-    font-size: clamp(46px, 7.6vw, 76px);
+    font-size: clamp(64px, 11.2vw, 108px);
   }
 
-  .hero-d-slot-ipad {
-    left: auto;
-    right: 4%;
+  .hero-commercial-lockup {
+    max-width: 48%;
+  }
+
+  .hero-d-slot-ops {
+    right: 3%;
     top: 3%;
-    width: min(44%, 350px);
+    width: min(41%, 335px);
   }
 
-  .hero-d-slot-macbook {
-    left: 26%;
-    bottom: 6%;
-    width: min(50%, 405px);
+  .hero-d-slot-web {
+    left: 29%;
+    bottom: 5%;
+    width: min(47%, 390px);
   }
 
-  .hero-d-slot-iphone {
-    right: 2%;
+  .hero-d-slot-mob {
+    right: 2.5%;
     bottom: 7%;
-    width: min(21%, 155px);
+    width: min(20%, 152px);
   }
 
   .hero-scroll-cue {
@@ -1937,18 +1667,18 @@ html,body{overflow-x:clip}
 }
 
 /* =========================================================
-   MOBILE BREAKPOINT (< 768px): 3 iPhones ONLY (320px .. 767px)
+   MOBILE BREAKPOINT (< 768px): 3 floating mobile surfaces only
    ========================================================= */
 @media (max-width: 767px) {
   .hero-campaign {
-    height: 185vh;
+    height: 152vh;
   }
 
   .hero-sticky-stage {
     height: 100svh;
-    justify-content: flex-start;
-    padding-block: 74px 12px;
-    gap: clamp(10px, 2svh, 20px);
+    justify-content: space-between;
+    padding-block: 74px 18px;
+    gap: 10px;
   }
 
   .hero-d-canvas {
@@ -1971,7 +1701,13 @@ html,body{overflow-x:clip}
   }
 
   .hero-build-different span {
-    font-size: clamp(34px, min(11vw, 5.2svh), 52px);
+    font-size: clamp(34px, min(11vw, 5.4svh), 52px);
+    letter-spacing: -0.035em;
+  }
+
+  .hero-commercial-lockup {
+    max-width: 100%;
+    margin-top: 0;
   }
 
   .hero-claim-line {
@@ -1999,14 +1735,13 @@ html,body{overflow-x:clip}
     font-size: clamp(11px, 3.1vw, 12.5px);
   }
 
-  /* Dedicated Mobile 3-iPhone Showcase */
+  /* Compact Mobile 3-Surface Showcase — rich scale, zero empty void */
   .hero-m-canvas {
     display: block;
     position: relative;
     width: min(440px, 100%);
     margin-inline: auto;
-    flex: 1;
-    min-height: clamp(190px, 34svh, 320px);
+    height: clamp(245px, 41svh, 355px);
     perspective: 1400px;
     transform-style: preserve-3d;
     pointer-events: none;
@@ -2026,9 +1761,9 @@ html,body{overflow-x:clip}
   }
 
   .hero-m-slot-left {
-    left: 3%;
-    top: 8%;
-    width: clamp(88px, min(27.5vw, 16svh), 128px);
+    left: 2.5%;
+    top: 9%;
+    width: clamp(98px, min(30vw, 17.5svh), 136px);
     z-index: 6;
   }
 
@@ -2037,19 +1772,19 @@ html,body{overflow-x:clip}
     right: 0;
     margin-inline: auto;
     top: 1%;
-    width: clamp(104px, min(32vw, 19svh), 148px);
+    width: clamp(114px, min(35vw, 21svh), 158px);
     z-index: 9;
   }
 
   .hero-m-slot-right {
-    right: 3%;
-    top: 10%;
-    width: clamp(88px, min(27.5vw, 16svh), 128px);
+    right: 2.5%;
+    top: 11%;
+    width: clamp(98px, min(30vw, 17.5svh), 136px);
     z-index: 5;
   }
 
   .hero-m-motion-left {
-    transform: translate3d(0, 0, -20px) rotate(-5deg) rotateY(8deg) rotateX(3deg);
+    transform: translate3d(0, 0, -20px) rotate(-4.5deg) rotateY(8deg) rotateX(3deg);
   }
 
   .hero-m-motion-center {
@@ -2057,22 +1792,12 @@ html,body{overflow-x:clip}
   }
 
   .hero-m-motion-right {
-    transform: translate3d(0, 0, -20px) rotate(5deg) rotateY(-8deg) rotateX(3deg);
+    transform: translate3d(0, 0, -20px) rotate(4.5deg) rotateY(-8deg) rotateX(3deg);
   }
 
-  .hw-iphone-statusbar {
+  .surface-mob-statusbar {
     font-size: 6.5px;
     padding: 5% 8% 2.5%;
-  }
-
-  .hw-iphone-island {
-    width: 30%;
-    height: 6.5px;
-  }
-
-  .hw-iphone-island i {
-    width: 3px;
-    height: 3px;
   }
 
   .ui-mob-appbar {
@@ -2125,7 +1850,7 @@ html,body{overflow-x:clip}
   .hero-bottom-cue-wrap {
     position: relative;
     z-index: 12;
-    margin-top: auto;
+    margin-top: 0;
     justify-content: flex-start;
   }
 

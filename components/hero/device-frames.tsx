@@ -1,94 +1,55 @@
 import type { ReactNode } from "react";
 
-interface DeviceProps {
+interface SurfaceProps {
   children: ReactNode;
   className?: string;
 }
 
 /**
- * Realistic Apple MacBook Pro hardware shell:
- * Enforces 16:10 landscape Retina screen aspect ratio decoupled from interior UI height.
+ * Architectural floating digital surface for the desktop flagship website (16:10 ratio).
+ * Features refined glass sheen, chamfered rim catchlight, and slab thickness without hardware bezels.
  */
-export function MacBookDevice({ children, className = "" }: DeviceProps) {
+export function WebsiteSurface({ children, className = "" }: SurfaceProps) {
   return (
-    <div className={`hw-device hw-macbook ${className}`}>
-      <div className="hw-mbp-lid">
-        <div className="hw-mbp-bezel">
-          <div className="hw-mbp-notch" aria-hidden="true">
-            <span className="hw-mbp-lens" />
-          </div>
-          <div className="hw-mbp-screen">{children}</div>
-        </div>
-      </div>
-
-      <div className="hw-mbp-body" aria-hidden="true">
-        <div className="hw-mbp-hinge" />
-        <div className="hw-mbp-deck">
-          <div className="hw-mbp-speaker hw-mbp-speaker-l" />
-          <div className="hw-mbp-keyboard">
-            <span />
-            <span />
-            <span />
-            <span />
-            <span className="is-spacebar" />
-          </div>
-          <div className="hw-mbp-speaker hw-mbp-speaker-r" />
-          <div className="hw-mbp-trackpad" />
-        </div>
-        <div className="hw-mbp-lip" />
-      </div>
+    <div className={`surface-frame surface-website ${className}`}>
+      <div className="surface-edge" aria-hidden="true" />
+      <div className="surface-viewport surface-viewport-web">{children}</div>
     </div>
   );
 }
 
 /**
- * Realistic Apple iPad Pro Space Black hardware shell:
- * Enforces 4:3 landscape tablet screen aspect ratio with slim machined bezels & landscape camera.
+ * Architectural floating digital surface for the business software console (4:3 ratio).
+ * Uses dark satin anodized edges, subtle amber catchlight, and calibrated spatial depth.
  */
-export function IPadDevice({ children, className = "" }: DeviceProps) {
+export function OpsSurface({ children, className = "" }: SurfaceProps) {
   return (
-    <div className={`hw-device hw-ipad ${className}`}>
-      <span className="hw-ipad-btn hw-ipad-btn-power" aria-hidden="true" />
-      <span className="hw-ipad-btn hw-ipad-btn-vol1" aria-hidden="true" />
-      <span className="hw-ipad-btn hw-ipad-btn-vol2" aria-hidden="true" />
-      <div className="hw-ipad-bezel">
-        <div className="hw-ipad-camera" aria-hidden="true">
-          <i />
-        </div>
-        <div className="hw-ipad-screen">{children}</div>
-      </div>
+    <div className={`surface-frame surface-ops ${className}`}>
+      <div className="surface-edge" aria-hidden="true" />
+      <div className="surface-viewport surface-viewport-ops">{children}</div>
     </div>
   );
 }
 
 /**
- * Realistic Apple iPhone 16 Pro Space Black Titanium hardware shell:
- * Enforces 9:19.2 portrait Super Retina display with Dynamic Island, side hardware buttons & home bar.
+ * Architectural floating mobile digital surface (9:19 portrait ratio).
+ * Renders sleek status indicators cleanly inside the screen chrome without physical phone bodies.
  */
-export function IPhoneDevice({ children, className = "" }: DeviceProps) {
+export function MobileSurface({ children, className = "" }: SurfaceProps) {
   return (
-    <div className={`hw-device hw-iphone ${className}`}>
-      <span className="hw-iphone-btn hw-iphone-btn-action" aria-hidden="true" />
-      <span className="hw-iphone-btn hw-iphone-btn-volup" aria-hidden="true" />
-      <span className="hw-iphone-btn hw-iphone-btn-voldown" aria-hidden="true" />
-      <span className="hw-iphone-btn hw-iphone-btn-power" aria-hidden="true" />
-
-      <div className="hw-iphone-bezel">
-        <div className="hw-iphone-screen">
-          <div className="hw-iphone-statusbar" aria-hidden="true">
-            <span>9:41</span>
-            <span className="hw-iphone-island">
-              <i />
-            </span>
-            <span className="hw-iphone-signals">
-              <i />
-              <i />
-              <i />
-            </span>
-          </div>
-          <div className="hw-iphone-content">{children}</div>
-          <div className="hw-iphone-homebar" aria-hidden="true" />
+    <div className={`surface-frame surface-mobile ${className}`}>
+      <div className="surface-edge" aria-hidden="true" />
+      <div className="surface-viewport surface-viewport-mobile">
+        <div className="surface-mob-statusbar" aria-hidden="true">
+          <span>9:41</span>
+          <span className="surface-mob-signals">
+            <i />
+            <i />
+            <i />
+          </span>
         </div>
+        <div className="surface-mob-body">{children}</div>
+        <div className="surface-mob-indicator" aria-hidden="true" />
       </div>
     </div>
   );
