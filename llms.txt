@@ -20,10 +20,10 @@
 - Website Maintenance & Ongoing Technical Support
 
 ## Selected Work & Attribution
-- FinoVision (https://www.finovision.net/): Corporate website and interactive UAE Corporate Tax & VAT calculator — Attribution: Duotek Project
-- Sakura Labs (https://sakuralabs.in/): Creative agency website — Attribution: Engineering Team Portfolio
-- Dr. Plus Home Healthcare (iOS & Android): Patient-facing home healthcare mobile application — Attribution: Engineering Team Portfolio
-- Dr Plus Team (iOS & Android): Healthcare workforce management & HRMS mobile application — Attribution: Engineering Team Portfolio
+- FinoVision (https://www.finovision.net/): Corporate website and interactive UAE Corporate Tax & VAT calculator - Attribution: Duotek Project
+- Sakura Labs (https://sakuralabs.in/): Creative agency website - Attribution: Engineering Team Portfolio
+- Dr. Plus Home Healthcare (iOS & Android): Patient-facing home healthcare mobile application - Attribution: Engineering Team Portfolio
+- Dr Plus Team (iOS & Android): Healthcare workforce management & HRMS mobile application - Attribution: Engineering Team Portfolio
 
 ## Pages
 - Homepage: https://software.duotek.ae/
