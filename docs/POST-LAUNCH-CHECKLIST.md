@@ -35,15 +35,13 @@ The access key (`ed095505-2274-421f-b147-0297765afcc6`), dashboard receipt, emai
 
 ## 3. Google Analytics 4 (`G-VCD0B7H0G0`) Verification
 
-Note: [lib/analytics.ts](file:///Users/nadeerep/my_projects/software.duotek-web/lib/analytics.ts) restricts tracking strictly to `hostname === "software.duotek.ae"`, excludes `navigator.webdriver`, and waits for explicit user consent (`Essential only` vs `Allow analytics`).
+Note: [lib/analytics.ts](file:///Users/nadeerep/my_projects/software.duotek-web/lib/analytics.ts) restricts tracking strictly to `hostname === "software.duotek.ae"`, excludes `navigator.webdriver`, waits for explicit user consent (`Essential only` vs `Allow analytics`), and queues native `Arguments` objects (`window.dataLayer.push(arguments)` — see [ANALYTICS-REMEDIATION.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/ANALYTICS-REMEDIATION.md)).
 
-- [ ] Confirm initial load with no prior consent loads **zero** `googletagmanager.com` / `google-analytics.com` requests.
-- [ ] Click **Essential only** → confirm analytics remains unmounted and `duotek-analytics-consent = "rejected"` persists.
-- [ ] Clear site storage, reload, click **Allow analytics** → confirm single `gtag.js?id=G-VCD0B7H0G0` script loads (`window.__duotekAnalyticsLoaded === true`, zero duplicate tags).
-- [ ] Open **GA4 → Admin → DebugView** (with GA Debugger extension) and **Reports → Realtime**:
-  - Verify `page_view` includes `business_division: "software"` & `page_hostname: "software.duotek.ae"`.
-  - Verify `start_project_click`, `service_select`, `portfolio_view`, `whatsapp_click`, and `form_start` fire appropriately.
-  - Submit authorized test enquiry and confirm `generate_lead` (`service_type`, `form_type: "software_project_enquiry"`) fires **only after** Web3Forms success response, containing zero PII (no name, email, phone, or message text).
+- [x] Verified locally (`out/` mapped to `software.duotek.ae`): initial/rejected consent loads **zero** Google requests; accepted consent loads single `gtag.js?id=G-VCD0B7H0G0` and dispatches outgoing `analytics.google.com/g/collect` payloads (`page_view`, `service_select`, `portfolio_view`) without duplicate `page_view`s.
+- [ ] On live `https://software.duotek.ae/` after redeploy, confirm **Tag Assistant** reports transmitted hits (`page_view`, `service_select`, `portfolio_view`, `form_start`, `generate_lead`) and no longer shows `"No hits were sent by this tag."`
+- [ ] Clear site storage, reload, click **Essential only** → confirm analytics remains unmounted and `duotek-analytics-consent = "rejected"` persists.
+- [ ] Click **Allow analytics** and check **GA4 (`Duotek UAE`) → Reports → Realtime** and **Admin → DebugView** (owner login required; also check GA4 **Data Filters** / IP exclusions and **Google Tag Destination Settings** if Realtime lags).
+- [ ] Confirm `generate_lead` (`service_type`, `form_type: "software_project_enquiry"`) fires **only after** Web3Forms success response, containing zero PII.
 
 ---
 

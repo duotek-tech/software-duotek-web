@@ -266,7 +266,7 @@ export function ProcessShowcase() {
               scaleY: 1,
               ease: "none",
               scrollTrigger: {
-                trigger: ".proc-mobile-timeline",
+                trigger: ".proc-desktop-journey",
                 start: "top 78%",
                 end: "bottom 72%",
                 scrub: 0.35,
