@@ -1,0 +1,30 @@
+# Duotek Software
+
+> Digital product and software engineering division of Duotek Group in Dubai, United Arab Emirates.
+
+## Identity
+- Brand: Duotek Software
+- Legal Entity: DUOTEK Information Technologies LLC (Duotek Group: https://duotek.ae/)
+- Website: https://software.duotek.ae/
+- Service Area: Dubai and United Arab Emirates
+- Contact Email: sales@duotek.ae
+- Contact Phone / WhatsApp: +971 50 504 9838
+
+## Core Capabilities
+- Website Design & Development
+- Business & Corporate Websites
+- E-commerce Development
+- Mobile Application Development (iOS & Android)
+- Custom Web Applications & Business Software (portals, booking flows, API/CRM/ERP integrations)
+- Website Redesign & Migration Planning
+- Website Maintenance & Ongoing Technical Support
+
+## Selected Work & Attribution
+- FinoVision (https://www.finovision.net/): Corporate website and interactive UAE Corporate Tax & VAT calculator — Attribution: Duotek Project
+- Sakura Labs (https://sakuralabs.in/): Creative agency website — Attribution: Engineering Team Portfolio
+- Dr. Plus Home Healthcare (iOS & Android): Patient-facing home healthcare mobile application — Attribution: Engineering Team Portfolio
+- Dr Plus Team (iOS & Android): Healthcare workforce management & HRMS mobile application — Attribution: Engineering Team Portfolio
+
+## Pages
+- Homepage: https://software.duotek.ae/
+- Privacy Policy: https://software.duotek.ae/privacy/
