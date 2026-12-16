@@ -20,14 +20,15 @@ export function FooterSection({ internalPage = false }: { internalPage?: boolean
         {/* Compact brand opening strip */}
         <div className="footer-opening">
           <div className="footer-opening-copy">
-            <a className="footer-brand-mark" href={resolveHref("#home")} aria-label="Duotek Software — Return to top">
+            <a className="footer-brand-mark" href={resolveHref("#home")}>
               <Image
                 src="/icons/duotek-mark.png"
                 width={30}
                 height={30}
                 alt="Duotek Software mark"
               />
-              <span>DUBAI · UNITED ARAB EMIRATES</span>
+              <span aria-hidden="true">DUBAI · UNITED ARAB EMIRATES</span>
+              <span className="sr-only">Duotek Software — Return to top</span>
             </a>
             <p className="footer-statement">Good things start with a conversation.</p>
           </div>

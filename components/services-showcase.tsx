@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import gsap from "gsap";
@@ -99,17 +100,16 @@ function ServiceVisualSurface({
 }) {
   return (
     <div className="svc-visual-surface">
-      <picture>
-        <source media="(max-width: 767px)" srcSet={visual.src768} />
-        <img
-          src={visual.src}
-          width={1448}
-          height={1086}
-          alt={visual.alt}
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
-        />
-      </picture>
+      <img
+        src={visual.src768}
+        srcSet={`${visual.src768} 768w, ${visual.src} 1448w`}
+        sizes="(max-width: 767px) 92vw, (max-width: 1200px) 48vw, 660px"
+        width={1448}
+        height={1086}
+        alt={visual.alt}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
     </div>
   );
 }
@@ -409,7 +409,7 @@ export function Services() {
                     const visual = SERVICE_VISUALS[i];
                     const isActive = active === i;
                     return (
-                      <article
+                      <div
                         key={service.title}
                         id={`svc-desktop-panel-${i}`}
                         role="tabpanel"
@@ -433,7 +433,7 @@ export function Services() {
                             <ArrowUpRight size={15} />
                           </a>
                         </div>
-                      </article>
+                      </div>
                     );
                   })}
                 </div>

@@ -47,8 +47,12 @@ if (!html.includes("Custom websites, mobile apps, e-commerce and business softwa
   throw new Error("Static export HTML is missing shortened Open Graph / Twitter description");
 }
 const llmsBuf = await readFile(path.join(root, "llms.txt"));
+const llmsText = llmsBuf.toString("utf8");
 if ([...llmsBuf].some((byte) => byte > 127)) {
   throw new Error("out/llms.txt must contain strictly ASCII/UTF-8 safe characters");
+}
+if (!/\[[^\]]+\]\(https:\/\/[^)]+\)/.test(llmsText)) {
+  throw new Error("out/llms.txt must contain valid Markdown links for AI discovery");
 }
 const htaccessText = await readFile(path.join(root, ".htaccess"), "utf8");
 if (!htaccessText.includes("AddDefaultCharset UTF-8") || !htaccessText.includes("AddCharset utf-8")) {
@@ -118,7 +122,13 @@ if (missingServiceAssets.length) {
 // Verify active hero/meta imagery & reject unrelated/deprecated exports
 const imageDir = path.join(root, "images");
 const imageFiles = await readdir(imageDir);
-for (const reqImg of ["hero-panel-arch.webp", "hero-panel-craft.webp", "og-software.jpg"]) {
+for (const reqImg of [
+  "hero-panel-arch.webp",
+  "hero-panel-arch-480.webp",
+  "hero-panel-craft.webp",
+  "hero-panel-craft-320.webp",
+  "og-software.jpg",
+]) {
   if (!imageFiles.includes(reqImg)) {
     throw new Error(`Required image missing from out/images: ${reqImg}`);
   }

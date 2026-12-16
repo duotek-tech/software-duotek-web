@@ -1,5 +1,4 @@
-import Image from "next/image";
-
+/* eslint-disable @next/next/no-img-element */
 /**
  * Interior UI screens for desktop hardware devices and mobile responsive phone views.
  * Separated from device geometry and positioning so screen layout never distorts hardware frames.
@@ -31,14 +30,15 @@ export function AlcoveDesktopScreen() {
           </div>
         </div>
         <div className="ui-web-photo">
-          <Image
-            src="/images/hero-panel-arch.webp"
-            width={1024}
-            height={576}
+          <img
+            src="/images/hero-panel-arch-480.webp"
+            srcSet="/images/hero-panel-arch-480.webp 480w, /images/hero-panel-arch.webp 1024w"
+            sizes="220px"
+            width={480}
+            height={270}
             alt=""
             loading="eager"
             decoding="async"
-            unoptimized
           />
         </div>
       </div>
@@ -148,13 +148,16 @@ export function ObjectsMobileScreen() {
       </div>
 
       <div className="ui-mob-media">
-        <Image
-          src="/images/hero-panel-craft.webp"
-          width={720}
-          height={960}
+        <img
+          src="/images/hero-panel-craft-320.webp"
+          srcSet="/images/hero-panel-craft-320.webp 320w, /images/hero-panel-craft.webp 720w"
+          sizes="(max-width: 767px) 150px, 165px"
+          width={320}
+          height={427}
           alt=""
-          priority
-          unoptimized
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
         />
         <div className="ui-mob-dots">
           <i className="is-on" />
@@ -206,14 +209,15 @@ export function AlcoveMobileScreen() {
       </div>
 
       <div className="mob-web-photo">
-        <Image
-          src="/images/hero-panel-arch.webp"
-          width={1024}
-          height={576}
+        <img
+          src="/images/hero-panel-arch-480.webp"
+          srcSet="/images/hero-panel-arch-480.webp 480w, /images/hero-panel-arch.webp 1024w"
+          sizes="160px"
+          width={480}
+          height={270}
           alt=""
           loading="eager"
           decoding="async"
-          unoptimized
         />
       </div>
 

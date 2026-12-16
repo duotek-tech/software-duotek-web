@@ -89,6 +89,13 @@ export function HeroStage() {
     // Remove CSS pre-paint guard BEFORE GSAP reads transforms so CSS translate3d never stacks onto GSAP yPercent
     root.removeAttribute("data-hero-prep");
 
+    // On slow throttled networks where CSS fallback already revealed hero copy before hydration,
+    // avoid re-hiding visible text back to opacity: 0 (eliminates secondary LCP render delay)
+    const fallbackElapsed = typeof performance !== "undefined" && performance.now() > 1300;
+    if (fallbackElapsed) {
+      return;
+    }
+
     const isMobile = window.innerWidth < 768;
     let entranceTl: gsap.core.Timeline | null = null;
     let accelerated = false;
@@ -169,9 +176,9 @@ export function HeroStage() {
           entranceTl
             .fromTo(
               mEnterCenter,
-              { y: 26, scale: 0.94, opacity: 0 },
-              { y: 0, scale: 1, opacity: 1, duration: 0.68, ease: "power3.out", clearProps: "transform,opacity" },
-              0.24
+              { y: 18, scale: 0.96 },
+              { y: 0, scale: 1, duration: 0.56, ease: "power3.out", clearProps: "transform" },
+              0.12
             )
             .fromTo(
               mEnterLeft,
@@ -189,23 +196,29 @@ export function HeroStage() {
 
         entranceTl
           .fromTo(
-            [claim, subcopy, ctaRow],
+            subcopy,
+            { y: 8 },
+            { y: 0, duration: 0.36, ease: "power3.out", clearProps: "transform" },
+            0.14
+          )
+          .fromTo(
+            [claim, ctaRow],
             { y: 12, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.48,
-              stagger: 0.08,
+              duration: 0.36,
+              stagger: 0.06,
               ease: "power3.out",
               clearProps: "transform,opacity",
             },
-            0.48
+            0.2
           )
           .fromTo(
             scrollCueEnter,
             { y: 8, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.44, ease: "power2.out", clearProps: "transform,opacity" },
-            0.78
+            { y: 0, opacity: 1, duration: 0.36, ease: "power2.out", clearProps: "transform,opacity" },
+            0.44
           );
       } else {
         // Coordinated desktop & tablet entrance (~1.38s)
@@ -259,7 +272,13 @@ export function HeroStage() {
 
         entranceTl
           .fromTo(
-            [claim, subcopy, ctaRow],
+            subcopy,
+            { y: 10 },
+            { y: 0, duration: 0.48, ease: "power3.out", clearProps: "transform" },
+            0.5
+          )
+          .fromTo(
+            [claim, ctaRow],
             { y: 16, opacity: 0 },
             {
               y: 0,

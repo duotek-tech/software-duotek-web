@@ -37,21 +37,20 @@ The access key (`ed095505-2274-421f-b147-0297765afcc6`), dashboard receipt, emai
 
 Note: [lib/analytics.ts](file:///Users/nadeerep/my_projects/software.duotek-web/lib/analytics.ts) restricts tracking strictly to `hostname === "software.duotek.ae"`, excludes `navigator.webdriver`, waits for explicit user consent (`Essential only` vs `Allow analytics`), and queues native `Arguments` objects (`window.dataLayer.push(arguments)` — see [ANALYTICS-REMEDIATION.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/ANALYTICS-REMEDIATION.md)).
 
-- [x] Verified locally (`out/` mapped to `software.duotek.ae`): initial/rejected consent loads **zero** Google requests; accepted consent loads single `gtag.js?id=G-VCD0B7H0G0` and dispatches outgoing `analytics.google.com/g/collect` payloads (`page_view`, `service_select`, `portfolio_view`) without duplicate `page_view`s.
-- [ ] On live `https://software.duotek.ae/` after redeploy, confirm **Tag Assistant** reports transmitted hits (`page_view`, `service_select`, `portfolio_view`, `form_start`, `generate_lead`) and no longer shows `"No hits were sent by this tag."`
-- [ ] Clear site storage, reload, click **Essential only** → confirm analytics remains unmounted and `duotek-analytics-consent = "rejected"` persists.
-- [ ] Click **Allow analytics** and check **GA4 (`Duotek UAE`) → Reports → Realtime** and **Admin → DebugView** (owner login required; also check GA4 **Data Filters** / IP exclusions and **Google Tag Destination Settings** if Realtime lags).
-- [ ] Confirm `generate_lead` (`service_type`, `form_type: "software_project_enquiry"`) fires **only after** Web3Forms success response, containing zero PII.
+- [x] Verified locally & live on `https://software.duotek.ae/`: initial/rejected consent loads **zero** Google requests; accepted consent loads single `gtag.js?id=G-VCD0B7H0G0` and dispatches outgoing `analytics.google.com/g/collect` payloads (`page_view`, `service_select`, `portfolio_view`) returning `HTTP 204` with zero duplicate `page_view`s.
+- [x] **Owner-Confirmed GA4 Realtime & `generate_lead` Tracking (`2026-12-16`)**: GA4 Realtime confirmed tracking active users/events on `Duotek UAE` (`G-VCD0B7H0G0`), and `generate_lead` conversion event receipt was confirmed after enquiry submission.
+- [ ] Optional: Keep periodic spot-checks in **Admin → DebugView** when adding new custom CTA events.
 
 ---
 
 ## 4. Production SEO, Structured Data & Open Graph Checks
 
-- [ ] Verify `https://software.duotek.ae/robots.txt`, `https://software.duotek.ae/sitemap.xml`, and `https://software.duotek.ae/llms.txt` return HTTP `200`, and confirm `llms.txt` serves `Content-Type: text/plain; charset=utf-8` with clean hyphenated text after redeploying the UTF-8 fix.
+- [x] **Crawl Manifests Verified Live**: Verified `https://software.duotek.ae/robots.txt`, `https://software.duotek.ae/sitemap.xml`, and `https://software.duotek.ae/llms.txt` (`Content-Type: text/plain; charset=UTF-8`). *(Confirm Markdown link format update in `llms.txt` after Phase E redeploy.)*
 - [ ] Test `https://software.duotek.ae/` in **Google Rich Results Test** (confirm valid `Organization`, `WebSite`, `OfferCatalog`, `Service`, `BreadcrumbList`, and `FAQPage` parsing with zero errors).
-- [x] **Open Graph Preview Verification**: Verified dedicated `1200×630` card [og-software.jpg](file:///Users/nadeerep/my_projects/software.duotek-web/public/images/og-software.jpg) on `https://software.duotek.ae/` (`2026-12-16`). Recheck shortened OG/Twitter description after redeploy (`"Custom websites, mobile apps, e-commerce and business software in Dubai and the UAE. Part of Duotek Group."`).
-- [ ] Verify `https://software.duotek.ae/google813758c08800d8a7.html` returns HTTP `200` with exact `google-site-verification: google813758c08800d8a7.html` content and confirm ownership in **Google Search Console** as a dedicated property for `https://software.duotek.ae/` (separate from `duotek.ae`).
-- [ ] Submit `https://software.duotek.ae/sitemap.xml` and run URL Inspection on `https://software.duotek.ae/`. *(Submitting a sitemap requests discovery and does not itself confirm indexing; monitor Search Console coverage separately.)*
+- [x] **Open Graph Preview Verification**: Verified dedicated `1200×630` card [og-software.jpg](file:///Users/nadeerep/my_projects/software.duotek-web/public/images/og-software.jpg) and shortened OG/Twitter description live on `https://software.duotek.ae/` (`2026-12-16`).
+- [x] **Search Console Ownership Verified (`2026-12-16`)**: `https://software.duotek.ae/google813758c08800d8a7.html` returns HTTP `200` (`google-site-verification: google813758c08800d8a7.html`), and dedicated Search Console property ownership for `https://software.duotek.ae/` (separate from `duotek.ae`) is confirmed.
+- [x] **Sitemap Submitted & Homepage Indexing Requested (`2026-12-16`)**: `https://software.duotek.ae/sitemap.xml` submitted and homepage URL Inspection indexing requested by owner.
+- [ ] **Confirmed Google Indexing (Pending Crawl)**: *Note: Submitting a sitemap and requesting indexing queues URLs for Googlebot crawl and does **not** constitute confirmed index coverage. Re-check Search Console Pages / URL Inspection until indexed status is confirmed.*
 
 ---
 

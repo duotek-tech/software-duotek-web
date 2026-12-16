@@ -1,6 +1,6 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -100,13 +100,15 @@ function StageProductVisual({ index }: { index: number }) {
             <i className="proc-des-pill" />
           </div>
           <div className="proc-des-media">
-            <Image
-              src="/images/hero-panel-arch.webp"
-              width={1024}
-              height={576}
+            <img
+              src="/images/hero-panel-arch-480.webp"
+              srcSet="/images/hero-panel-arch-480.webp 480w, /images/hero-panel-arch.webp 1024w"
+              sizes="(max-width: 767px) 140px, 200px"
+              width={480}
+              height={270}
               alt=""
               loading="lazy"
-              unoptimized
+              decoding="async"
             />
           </div>
         </div>
@@ -139,13 +141,15 @@ function StageProductVisual({ index }: { index: number }) {
           </div>
           <div className="proc-dev-preview">
             <div className="proc-dev-thumb">
-              <Image
-                src="/images/hero-panel-arch.webp"
-                width={1024}
-                height={576}
+              <img
+                src="/images/hero-panel-arch-480.webp"
+                srcSet="/images/hero-panel-arch-480.webp 480w, /images/hero-panel-arch.webp 1024w"
+                sizes="(max-width: 767px) 140px, 200px"
+                width={480}
+                height={270}
                 alt=""
                 loading="lazy"
-                unoptimized
+                decoding="async"
               />
             </div>
             <i className="proc-dev-line" />
@@ -171,13 +175,15 @@ function StageProductVisual({ index }: { index: number }) {
             <i className="proc-des-pill" />
           </div>
           <div className="proc-des-media">
-            <Image
-              src="/images/hero-panel-arch.webp"
-              width={1024}
-              height={576}
+            <img
+              src="/images/hero-panel-arch-480.webp"
+              srcSet="/images/hero-panel-arch-480.webp 480w, /images/hero-panel-arch.webp 1024w"
+              sizes="(max-width: 767px) 140px, 200px"
+              width={480}
+              height={270}
               alt=""
               loading="lazy"
-              unoptimized
+              decoding="async"
             />
           </div>
         </div>
@@ -185,13 +191,15 @@ function StageProductVisual({ index }: { index: number }) {
       <div className="proc-lnch-phone">
         <div className="proc-lnch-notch" />
         <div className="proc-lnch-pthumb">
-          <Image
-            src="/images/hero-panel-arch.webp"
-            width={1024}
-            height={576}
+          <img
+            src="/images/hero-panel-arch-480.webp"
+            srcSet="/images/hero-panel-arch-480.webp 480w, /images/hero-panel-arch.webp 1024w"
+            sizes="(max-width: 767px) 90px, 120px"
+            width={480}
+            height={270}
             alt=""
             loading="lazy"
-            unoptimized
+            decoding="async"
           />
         </div>
         <i className="proc-lnch-pbtn" />

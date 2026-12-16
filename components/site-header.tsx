@@ -103,38 +103,35 @@ export function SiteHeader({ internalPage = false }: { internalPage?: boolean })
     };
   }, [internalPage]);
 
-  // Scroll compactness listener
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Section scrollspy: measures visible vertical viewport coverage so tall sticky/pinned
-  // sections stay active as long as they dominate the presentation viewport.
+  // rAF-batched unified scroll compactness & section scrollspy listener
   useEffect(() => {
     const trackedIds = ["home", ...NAV_LINKS.map((l) => l.id), "enquiry"] as const;
     const sectionEls = trackedIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
-    if (!sectionEls.length) return;
+    let scrollRaf = 0;
 
-    const updateActiveFromScroll = () => {
+    const measureAndSync = () => {
+      scrollRaf = 0;
+      setScrolled(window.scrollY > 28);
+
+      if (!sectionEls.length) return;
       const vh = window.innerHeight;
       const bandTop = Math.min(88, vh * 0.14);
       const bandBottom = vh * 0.9;
 
+      // Batch all geometry reads before React state updates
+      const rects = sectionEls.map((el) => ({ id: el.id, rect: el.getBoundingClientRect() }));
+
       let bestId: string = "home";
       let bestVisiblePx = -1;
 
-      for (const el of sectionEls) {
-        const rect = el.getBoundingClientRect();
-        const visiblePx = Math.max(0, Math.min(rect.bottom, bandBottom) - Math.max(rect.top, bandTop));
+      for (const item of rects) {
+        const visiblePx = Math.max(0, Math.min(item.rect.bottom, bandBottom) - Math.max(item.rect.top, bandTop));
         if (visiblePx > bestVisiblePx) {
           bestVisiblePx = visiblePx;
-          bestId = el.id;
+          bestId = item.id;
         }
       }
 
@@ -147,12 +144,18 @@ export function SiteHeader({ internalPage = false }: { internalPage?: boolean })
       }
     };
 
-    updateActiveFromScroll();
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-    window.addEventListener("resize", updateActiveFromScroll, { passive: true });
+    const scheduleSync = () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(measureAndSync);
+    };
+
+    measureAndSync();
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
     return () => {
-      window.removeEventListener("scroll", updateActiveFromScroll);
-      window.removeEventListener("resize", updateActiveFromScroll);
+      cancelAnimationFrame(scrollRaf);
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
     };
   }, []);
 
@@ -272,12 +275,13 @@ export function SiteHeader({ internalPage = false }: { internalPage?: boolean })
       <header ref={headerRef} className={`site-header-split${scrolled ? " is-scrolled" : ""}`}>
         <div className="nav-split-shell">
           {/* Left Floating Brand Container */}
-          <a className="nav-brand-pill" href={resolveHref("#home")} aria-label="Duotek Software home">
+          <a className="nav-brand-pill" href={resolveHref("#home")}>
             <Image src="/icons/duotek-mark.png" width={32} height={32} alt="" />
             <span>
               <b>Duotek Software</b>
-              <small>DUBAI · UAE</small>
+              <small aria-hidden="true">DUBAI · UAE</small>
             </span>
+            <span className="sr-only"> — Home</span>
           </a>
 
           {/* Center Floating Pill Navigation (Desktop >= 900px) */}
@@ -354,13 +358,13 @@ export function SiteHeader({ internalPage = false }: { internalPage?: boolean })
             href={resolveHref("#home")}
             onClick={handleLinkClick}
             tabIndex={open ? 0 : -1}
-            aria-label="Duotek Software home"
           >
             <Image src="/icons/duotek-mark.png" width={32} height={32} alt="" />
             <span>
               <b>Duotek Software</b>
-              <small>DUBAI · UAE</small>
+              <small aria-hidden="true">DUBAI · UAE</small>
             </span>
+            <span className="sr-only"> — Home</span>
           </a>
 
           <button
