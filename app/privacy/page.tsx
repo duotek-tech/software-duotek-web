@@ -1,14 +1,123 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowLeft } from "lucide-react";
 import { site } from "@/config/site";
+import { SiteHeader } from "@/components/site-header";
+import { FooterSection } from "@/components/footer-section";
 import "../globals.css";
-export const metadata: Metadata = { title:"Privacy Information | Duotek Software", robots:{index:false,follow:true}, alternates:{canonical:"https://software.duotek.ae/privacy/"} };
-const items = [
- ["Information submitted through this website", "When you send a project enquiry, you may provide your name, company, email address, telephone number, selected service, budget range and project requirements. The form uses Web3Forms to transmit your enquiry to Duotek. Do not include passwords, access credentials or sensitive personal information."],
- ["How submitted information is used", "Enquiry information is used to review and respond to your request and discuss the requested website service. Personal information from forms is not sent to Google Analytics."],
- ["Optional analytics", "Google Analytics 4 is loaded only if you choose to allow analytics using the privacy choice on this website. If you choose essential only, the analytics script is not loaded. Your choice is stored in this browser using local storage."],
- ["External services and links", "Form submissions are processed through Web3Forms. Optional analytics is provided by Google. Links to WhatsApp, Instagram, Facebook and the Duotek Group website are governed by those services’ own privacy information."],
- ["Privacy questions", `For questions about an enquiry or information submitted to Duotek, contact ${site.email} or call ${site.phone}.`],
-];
-export default function PrivacyPage(){return <><header className="site-header"><div className="nav-wrap"><Link className="brand" href="/"><Image src="/icons/duotek-mark.png" width="32" height="32" alt=""/><span><b>Duotek Software</b><small>DUBAI · UAE</small></span></Link><Link className="button button-orange" href="/">Back to website</Link></div></header><main className="section linen"><article className="container" style={{maxWidth:900}}><span className="eyebrow">Privacy / Website Information</span><h1 style={{fontFamily:"var(--display)",fontSize:"clamp(38px,6vw,68px)",letterSpacing:"-.05em",lineHeight:1.02}}>A clear note on website privacy.</h1><p>This notice explains how the Duotek Software website handles information submitted through its enquiry form and optional analytics.</p>{items.map(([title,text],i)=><section key={title} style={{borderTop:"1px solid var(--line)",padding:"22px 0"}}><h2 style={{fontFamily:"var(--display)",fontSize:22}}>{String(i+1).padStart(2,"0")} / {title}</h2><p>{text}</p></section>)}<p>This website notice describes current website behaviour. Contact Duotek for questions or requests concerning information submitted to the company.</p><p><Link href="/">Return to Duotek Software</Link></p></article></main></>}
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | Duotek Software",
+  description:
+    "How Duotek Software handles project enquiry submissions and optional privacy-first analytics across software.duotek.ae.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: "https://software.duotek.ae/privacy/" },
+  openGraph: {
+    title: "Privacy Policy | Duotek Software",
+    description:
+      "How Duotek Software handles project enquiry submissions and optional analytics.",
+    url: "https://software.duotek.ae/privacy/",
+    siteName: site.name,
+    type: "website",
+    images: [{ url: site.ogImage, width: 1200, height: 630, type: "image/jpeg", alt: "Duotek Software Privacy Policy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Duotek Software",
+    description: "How Duotek Software handles project enquiry submissions and optional analytics.",
+    images: [site.ogImage],
+  },
+};
+
+const POLICY_ITEMS = [
+  {
+    num: "01",
+    title: "Information submitted through this website",
+    body: "When you send a project enquiry, you may provide your name, optional company name, email address, optional telephone number, selected services and project requirements. The form uses Web3Forms to transmit your enquiry to Duotek. Do not include passwords, access credentials or sensitive personal information.",
+  },
+  {
+    num: "02",
+    title: "How submitted information is used",
+    body: "Enquiry information is used to review and respond to your request and discuss the requested digital service. Personal information from forms is not sent to Google Analytics.",
+  },
+  {
+    num: "03",
+    title: "Optional analytics",
+    body: "Google Analytics 4 is loaded only if you choose to allow analytics using the privacy choice on this website. If you choose essential only, the analytics script is not loaded. Your choice is stored in this browser using local storage.",
+  },
+  {
+    num: "04",
+    title: "External services and links",
+    body: "Form submissions are processed through Web3Forms. Optional analytics is provided by Google. Links to WhatsApp, Instagram, Facebook and the Duotek Group website are governed by those services’ own privacy policies.",
+  },
+] as const;
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <SiteHeader internalPage />
+      <main className="legal-page">
+        <article className="container legal-article" aria-labelledby="privacy-heading">
+          <header className="legal-header">
+            <span className="eyebrow">LEGAL · PRIVACY POLICY</span>
+            <h1 id="privacy-heading">
+              PRIVACY
+              <br />
+              <em>POLICY.</em>
+            </h1>
+            <p className="legal-lead">
+              This Privacy Policy explains how the Duotek Software website handles information submitted through its
+              project enquiry form and optional analytics.
+            </p>
+          </header>
+
+          <div className="legal-sections">
+            {POLICY_ITEMS.map((item) => (
+              <section key={item.num} className="legal-section-row">
+                <span className="legal-num" aria-hidden="true">
+                  {item.num}
+                </span>
+                <div className="legal-copy">
+                  <h2>{item.title}</h2>
+                  <p>{item.body}</p>
+                </div>
+              </section>
+            ))}
+
+            <section className="legal-section-row">
+              <span className="legal-num" aria-hidden="true">
+                05
+              </span>
+              <div className="legal-copy">
+                <h2>Privacy questions</h2>
+                <p>
+                  For questions about an enquiry or information submitted to Duotek, email{" "}
+                  <a className="legal-inline-link" href={`mailto:${site.email}`}>
+                    {site.email}
+                  </a>{" "}
+                  or call{" "}
+                  <a className="legal-inline-link" href={`tel:${site.phoneTel}`}>
+                    {site.phone}
+                  </a>
+                  .
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <footer className="legal-foot">
+            <p>
+              This Privacy Policy describes current website behaviour. Contact Duotek for questions or requests
+              concerning information submitted to the company.
+            </p>
+            <Link className="hero-btn-primary legal-back-btn" href="/">
+              <ArrowLeft size={16} aria-hidden="true" />
+              <span>Back to homepage</span>
+            </Link>
+          </footer>
+        </article>
+      </main>
+      <FooterSection internalPage />
+    </>
+  );
+}

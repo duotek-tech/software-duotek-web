@@ -19,11 +19,14 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "base-uri 'self'; frame-ancestors 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com https://wa.me; upgrade-insecure-requests"
 </IfModule>
 
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 0 seconds"
+  ExpiresByType text/plain "access plus 0 seconds"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType image/avif "access plus 1 month"
@@ -31,16 +34,21 @@ ErrorDocument 404 /404.html
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
+
 <IfModule mod_headers.c>
-  <FilesMatch "\.(css|js|avif|webp|png|jpe?g|svg|woff2|ico)$">
+  # Unhashed images and static resources
+  <FilesMatch "\.(avif|webp|png|jpe?g|svg|ico)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
-  <FilesMatch "\.(css|js)$">
+  # Content-hashed Next.js CSS/JS chunks and Fontsource WOFF/WOFF2 assets
+  <FilesMatch "^(.*[.-])?[0-9a-f]{8,}(-[0-9a-f]{8,})?\.(css|js|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "^.*\.html$">
+  # HTML documents and crawl manifests revalidate on every deploy
+  <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 </IfModule>

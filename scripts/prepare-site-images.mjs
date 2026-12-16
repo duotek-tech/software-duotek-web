@@ -1,33 +1,43 @@
-import sharp from "sharp";
-import { access, mkdir } from "node:fs/promises";
+import { access } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const input = path.join(root, "assets/stitch-original");
-const output = path.join(root, "public/images");
-const originals = {
-  hero: ["hero_agency_showcase.jpg.jpeg", "concept-hero"],
-  alcove: ["concept_hospitality.jpg.jpeg", "concept-alcove"],
-  coffee: ["concept_commerce.jpg.jpeg", "concept-coffee"],
-  vernacular: ["concept_studio_platform.jpg.jpeg", "concept-vernacular"],
-};
-const widths = [480, 768, 1024, 1376];
 
-for (const [key, [filename, outputBase]] of Object.entries(originals)) {
-  const source = path.join(input, filename);
-  await access(source);
-  const metadata = await sharp(source).metadata();
-  if (metadata.width !== 1376 || metadata.height !== 768) {
-    throw new Error(`${source} is ${metadata.width}×${metadata.height}; expected the supplied 1376×768 Stitch original.`);
-  }
-  await mkdir(output, { recursive: true });
-  for (const width of widths) {
-    await sharp(source)
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 88, effort: 5 })
-      .toFile(path.join(output, `${outputBase}-${width}.webp`));
-  }
-  console.log(`Optimized ${key} from ${filename}: 1376×768 → ${widths.join("/")}px WebP.`);
+const requiredActiveAssets = [
+  "public/images/hero-panel-arch.webp",
+  "public/images/hero-panel-craft.webp",
+  "public/images/og-software.jpg",
+  "public/icons/duotek-mark.png",
+  "public/icons/apple-touch-icon.png",
+  "public/services/service-01-website.webp",
+  "public/services/service-01-website-768.webp",
+  "public/services/service-02-corporate.webp",
+  "public/services/service-02-corporate-768.webp",
+  "public/services/service-03-ecommerce.webp",
+  "public/services/service-03-ecommerce-768.webp",
+  "public/services/service-04-webapps.webp",
+  "public/services/service-04-webapps-768.webp",
+  "public/services/service-05-redesign.webp",
+  "public/services/service-05-redesign-768.webp",
+  "public/services/service-06-maintenance.webp",
+  "public/services/service-06-maintenance-768.webp",
+  "public/projects/sakura-labs.webp",
+  "public/projects/sakura-labs-960.webp",
+  "public/projects/sakura-labs-mobile.webp",
+  "public/projects/drplus-healthcare.webp",
+  "public/projects/drplus-healthcare-960.webp",
+  "public/projects/drplus-healthcare-mobile.webp",
+  "public/projects/drplus-team.webp",
+  "public/projects/drplus-team-960.webp",
+  "public/projects/drplus-team-mobile.webp",
+  "public/projects/finovision.webp",
+  "public/projects/finovision-960.webp",
+  "public/projects/finovision-mobile.webp",
+];
+
+for (const rel of requiredActiveAssets) {
+  await access(path.join(root, rel));
 }
 
+console.log(`Verified ${requiredActiveAssets.length} active production website image assets.`);

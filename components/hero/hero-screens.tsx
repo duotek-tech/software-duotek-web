@@ -36,7 +36,8 @@ export function AlcoveDesktopScreen() {
             width={1024}
             height={576}
             alt=""
-            priority
+            loading="eager"
+            decoding="async"
             unoptimized
           />
         </div>
@@ -210,7 +211,8 @@ export function AlcoveMobileScreen() {
           width={1024}
           height={576}
           alt=""
-          priority
+          loading="eager"
+          decoding="async"
           unoptimized
         />
       </div>

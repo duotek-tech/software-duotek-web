@@ -1,7 +1,10 @@
-# Image assets
+# Image Assets
 
-Production source images are the four supplied Stitch originals in `assets/stitch-original/`: `hero_agency_showcase.jpg.jpeg`, `concept_hospitality.jpg.jpeg`, `concept_commerce.jpg.jpeg`, and `concept_studio_platform.jpg.jpeg`. The image preparation script maps them to the hero, Alcove, Artisanal Coffee Co., and The New Vernacular sections. Each source is 1376×768.
+Active production images served from `public/`:
 
-Run `npm run prepare:images` to create uncropped responsive 480, 768, 1024, and 1376 pixel WebP variants in `public/images/`. The hero is prioritized and below-the-fold project images load lazily. The project cards are explicitly labeled Concept Project.
+- **Hero surfaces**: `public/images/hero-panel-arch.webp`, `public/images/hero-panel-craft.webp`
+- **Services showcases (`01`–`06`)**: `public/services/service-01-website.webp` through `service-06-maintenance.webp` and `-768.webp` mobile variants (generated from `assets/services-originals/`)
+- **Selected Work showcases**: `public/projects/*.webp`, `-960.webp`, and `-mobile.webp` device-focused crops generated from `assets/projects-originals/` via `npm run prepare:projects` (`scripts/prepare-project-images.mjs`). See [SELECTED-WORK.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/SELECTED-WORK.md) for replacement instructions and pre-release artwork blockers.
+- **Metadata & Brand Marks**: `public/images/og-software.jpg`, `public/icons/duotek-mark.png`, `public/icons/apple-touch-icon.png`
 
-The earlier generated PNGs remain preserved in `assets/generated-concepts/` as requested. They are not used as production sources.
+Unreferenced legacy mockups (`Tevvit`, `Aurora`, deprecated `concept-*` and `hero-approved` images) and source PNGs are kept outside `public/` so `out/` ships only active production assets. Run `npm run prepare:images` to verify active image assets before building.

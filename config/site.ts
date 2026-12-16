@@ -8,11 +8,12 @@ export const site = {
   phone: "+971 50 504 9838",
   phoneTel: "+971505049838",
   email: "sales@duotek.ae",
+  ogImage: "https://software.duotek.ae/images/og-software.jpg",
   whatsapp: "971505049838",
-  whatsappMessage: "Hello Duotek Software, I would like to discuss a website development project.",
+  whatsappMessage: "Hello Duotek Software, I would like to discuss a website, mobile app or custom software project.",
   instagram: "https://www.instagram.com/duotekit/",
   facebook: "https://www.facebook.com/share/1C9YsbggDi/?mibextid=wwXIfr",
   analyticsId: "G-VCD0B7H0G0",
-  web3formsKey: "c4aa15c7-6c6f-4710-814a-abb81bd245cd",
+  web3formsKey: "ed095505-2274-421f-b147-0297765afcc6",
 } as const;
 export const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;

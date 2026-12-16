@@ -1,15 +1,151 @@
 import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
-const root=path.resolve("out");
-for(const file of ["index.html","404.html","sitemap.xml","robots.txt",".htaccess","privacy/index.html"]) await access(path.join(root,file));
-const html=await readFile(path.join(root,"index.html"),"utf8");
-for(const text of ["BUILD","DIFFERENT.","We design and engineer websites, mobile applications and custom software for ambitious businesses in Dubai and beyond.","The Alcove","Artisanal Coffee Co.","The New Vernacular","Website Design &amp; Development","Business &amp; Corporate Websites"]) if(!html.includes(text)) throw new Error(`Export is missing expected content: ${text}`);
-if(html.includes("lh3.googleusercontent.com") || html.includes("fonts.googleapis.com")) throw new Error("Temporary Google-hosted image or font URL found in production HTML");
-const source=await readFile("lib/analytics.ts","utf8");if(!source.includes('"generate_lead"'))throw new Error("Confirmed enquiry conversion event is missing from analytics source");
-const sitemap=await readFile(path.join(root,"sitemap.xml"),"utf8");const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]);if(urls.length!==1||urls[0]!=="https://software.duotek.ae/")throw new Error("Sitemap must contain only the canonical homepage");
-const imageDir=path.join(root,"images");const files=await readdir(imageDir);const bases=["concept-hero","concept-alcove","concept-coffee","concept-vernacular"];const required=bases.flatMap(base=>[480,768,1024,1376].map(width=>`${base}-${width}.webp`));const missing=required.filter(name=>!files.includes(name));
-if(missing.length)throw new Error(`Original Stitch WebP files are missing from out/images: ${missing.join(", ")}`);
-const heroImages=["duotek-studio-hero.webp","duotek-service-app.webp","duotek-service-care.webp","hero-web-concept-screen.webp","hero-mobile-concept-cover.webp","hero-hardware-desktop.webp","hero-hardware-ops.webp","hero-hardware-phone.webp"];const missingHeroImages=heroImages.filter(name=>!files.includes(name));if(missingHeroImages.length)throw new Error(`Duotek hero visuals are missing from out/images: ${missingHeroImages.join(", ")}`);
-const packageJson=JSON.parse(await readFile("package.json","utf8"));const packageLock=JSON.parse(await readFile("package-lock.json","utf8"));const fontPackages=["@fontsource-variable/mona-sans","@fontsource-variable/dm-sans","@fontsource/dm-mono"];const missingFontPackages=fontPackages.filter(name=>!packageJson.dependencies?.[name]||!packageLock.packages?.["node_modules/"+name]);const layout=await readFile("app/layout.tsx","utf8");const missingImports=fontPackages.filter(name=>!layout.includes(name));if(!layout.includes("@fontsource-variable/mona-sans/wdth.css"))missingImports.push("@fontsource-variable/mona-sans/wdth.css (variable width axis)");if(missingFontPackages.length||missingImports.length)throw new Error(`Fontsource integration is incomplete. Missing packages in package.json/package-lock.json: ${missingFontPackages.join(", ")||"none"}. Missing local CSS imports: ${missingImports.join(", ")||"none"}.`);
-const cssFiles=await readdir(path.join(root,"_next/static/css"));const css=(await Promise.all(cssFiles.filter(file=>file.endsWith(".css")).map(file=>readFile(path.join(root,"_next/static/css",file),"utf8")))).join("\n");const mediaDir=path.join(root,"_next/static/media");const media=await readdir(mediaDir);const woffFiles=media.filter(file=>file.endsWith(".woff2"));for(const family of ["Mona Sans Variable","DM Sans Variable","DM Mono"]){if(!css.includes(family))throw new Error(`Local Fontsource CSS is missing ${family}`)}if(woffFiles.length<3)throw new Error(`Expected local Fontsource WOFF2 assets in out/_next/static/media; found ${woffFiles.length}.`);
-console.log("Static export structure, responsive Stitch images and Fontsource assets, and canonical sitemap verified.");
+
+const root = path.resolve("out");
+
+for (const file of ["index.html", "404.html", "sitemap.xml", "robots.txt", ".htaccess", "privacy/index.html"]) {
+  await access(path.join(root, file));
+}
+
+const html = await readFile(path.join(root, "index.html"), "utf8");
+for (const text of [
+  "BUILD",
+  "DIFFERENT.",
+  "We design and engineer websites, mobile applications and custom software for ambitious businesses in Dubai and beyond.",
+  "Sakura Labs",
+  "Dr. Plus Home Healthcare",
+  "Dr Plus Team",
+  "FinoVision",
+  "SERIOUS ENGINEERING.",
+  "Will I own the website or software after development?",
+  "START SOMETHING GREAT",
+  "Good things start with a conversation.",
+  "DUOTEK",
+  "Website Design &amp; Development",
+  "Business &amp; Corporate Websites",
+]) {
+  if (!html.includes(text)) {
+    throw new Error(`Export is missing expected content: ${text}`);
+  }
+}
+
+if (!html.includes('"@type":"FAQPage"')) {
+  throw new Error("Static export HTML is missing FAQPage structured data");
+}
+if (!html.includes('"@type":"OfferCatalog"') || !html.includes('"@type":"BreadcrumbList"')) {
+  throw new Error("Static export HTML is missing OfferCatalog or BreadcrumbList structured data");
+}
+if (!html.includes("https://software.duotek.ae/images/og-software.jpg")) {
+  throw new Error("Static export HTML is missing dedicated https://software.duotek.ae/images/og-software.jpg metadata");
+}
+if (html.includes("og-parent.jpg")) {
+  throw new Error("Obsolete og-parent.jpg reference found in exported HTML");
+}
+if (html.includes("lh3.googleusercontent.com") || html.includes("fonts.googleapis.com")) {
+  throw new Error("Temporary Google-hosted image or font URL found in production HTML");
+}
+
+const privacyHtml = await readFile(path.join(root, "privacy/index.html"), "utf8");
+if (!privacyHtml.includes("Privacy Policy | Duotek Software") || !privacyHtml.includes("PRIVACY")) {
+  throw new Error("Privacy page static export missing updated Privacy Policy identity");
+}
+
+const notFoundHtml = await readFile(path.join(root, "404.html"), "utf8");
+if (!notFoundHtml.includes("PAGE NOT") || !notFoundHtml.includes("FOUND.")) {
+  throw new Error("404 static export missing unified editorial identity");
+}
+
+const source = await readFile("lib/analytics.ts", "utf8");
+if (!source.includes('"generate_lead"')) {
+  throw new Error("Confirmed enquiry conversion event is missing from analytics source");
+}
+
+const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
+const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+if (urls.length !== 1 || urls[0] !== "https://software.duotek.ae/") {
+  throw new Error("Sitemap must contain only the canonical homepage");
+}
+
+// Verify active project WebP assets & reject raw PNGs
+const projectDir = path.join(root, "projects");
+const projectFiles = await readdir(projectDir);
+const requiredProjectAssets = ["sakura-labs", "drplus-healthcare", "drplus-team", "finovision"].flatMap((slug) => [
+  `${slug}.webp`,
+  `${slug}-960.webp`,
+  `${slug}-mobile.webp`,
+]);
+const missingProjectAssets = requiredProjectAssets.filter((name) => !projectFiles.includes(name));
+if (missingProjectAssets.length) {
+  throw new Error(`Optimized project WebP files are missing from out/projects: ${missingProjectAssets.join(", ")}`);
+}
+const rawProjectPngs = projectFiles.filter((name) => name.toLowerCase().endsWith(".png"));
+if (rawProjectPngs.length) {
+  throw new Error(`Unoptimized source PNGs must not be exported to out/projects: ${rawProjectPngs.join(", ")}`);
+}
+
+// Verify active service WebP assets
+const servicesDir = path.join(root, "services");
+const serviceFiles = await readdir(servicesDir);
+const requiredServiceAssets = [
+  "service-01-website",
+  "service-02-corporate",
+  "service-03-ecommerce",
+  "service-04-webapps",
+  "service-05-redesign",
+  "service-06-maintenance",
+].flatMap((slug) => [`${slug}.webp`, `${slug}-768.webp`]);
+const missingServiceAssets = requiredServiceAssets.filter((name) => !serviceFiles.includes(name));
+if (missingServiceAssets.length) {
+  throw new Error(`Service WebP files missing from out/services: ${missingServiceAssets.join(", ")}`);
+}
+
+// Verify active hero/meta imagery & reject unrelated/deprecated exports
+const imageDir = path.join(root, "images");
+const imageFiles = await readdir(imageDir);
+for (const reqImg of ["hero-panel-arch.webp", "hero-panel-craft.webp", "og-software.jpg"]) {
+  if (!imageFiles.includes(reqImg)) {
+    throw new Error(`Required image missing from out/images: ${reqImg}`);
+  }
+}
+const forbiddenImages = imageFiles.filter(
+  (name) => /tevvit|aurora|og-parent|^concept-|^hero-hardware|^hero-approved/i.test(name)
+);
+if (forbiddenImages.length) {
+  throw new Error(`Obsolete or unrelated images must not be exported to out/images: ${forbiddenImages.join(", ")}`);
+}
+
+// Verify bundled Fontsource packages & CSS/WOFF2 emission
+const packageJson = JSON.parse(await readFile("package.json", "utf8"));
+const packageLock = JSON.parse(await readFile("package-lock.json", "utf8"));
+const fontPackages = ["@fontsource-variable/mona-sans", "@fontsource-variable/dm-sans", "@fontsource/dm-mono"];
+const missingFontPackages = fontPackages.filter(
+  (name) => !packageJson.dependencies?.[name] || !packageLock.packages?.["node_modules/" + name]
+);
+const layout = await readFile("app/layout.tsx", "utf8");
+const missingImports = fontPackages.filter((name) => !layout.includes(name));
+if (!layout.includes("@fontsource-variable/mona-sans/wdth.css")) {
+  missingImports.push("@fontsource-variable/mona-sans/wdth.css (variable width axis)");
+}
+if (missingFontPackages.length || missingImports.length) {
+  throw new Error(
+    `Fontsource integration incomplete. Missing packages: ${missingFontPackages.join(", ") || "none"}. Missing CSS imports: ${missingImports.join(", ") || "none"}.`
+  );
+}
+
+const cssFiles = await readdir(path.join(root, "_next/static/css"));
+const css = (
+  await Promise.all(cssFiles.filter((file) => file.endsWith(".css")).map((file) => readFile(path.join(root, "_next/static/css", file), "utf8")))
+).join("\n");
+const mediaDir = path.join(root, "_next/static/media");
+const media = await readdir(mediaDir);
+const woffFiles = media.filter((file) => file.endsWith(".woff2"));
+for (const family of ["Mona Sans Variable", "DM Sans Variable", "DM Mono"]) {
+  if (!css.includes(family)) {
+    throw new Error(`Local Fontsource CSS is missing ${family}`);
+  }
+}
+if (woffFiles.length < 3) {
+  throw new Error(`Expected local Fontsource WOFF2 assets in out/_next/static/media; found ${woffFiles.length}.`);
+}
+
+console.log("Static export structure, active optimized WebP assets, internal pages, and Fontsource assets verified.");

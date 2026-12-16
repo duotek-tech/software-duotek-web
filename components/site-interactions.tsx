@@ -1,34 +1,101 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowDownRight, ArrowRight, Check, ChevronDown, Menu, X } from "lucide-react";
-import Image from "next/image";
-import { faqs, services } from "@/content/services";
-import { site, whatsappUrl } from "@/config/site";
+import { useEffect, useRef, useState } from "react";
+import { SiteHeader } from "@/components/site-header";
+import { whatsappUrl } from "@/config/site";
 import { loadAnalytics, track } from "@/lib/analytics";
+import { WorkShowcase } from "@/components/work-showcase";
+import { AboutSection } from "@/components/about-section";
+import { FaqSection } from "@/components/faq-section";
+import { EnquirySection } from "@/components/enquiry-section";
+import { FooterSection } from "@/components/footer-section";
 
-const links = [["Work","#work"],["Services","#services"],["About","#why-duotek"],["Process","#process"],["FAQ","#faq"]] as const;
 export function Header() {
- const [open,setOpen]=useState(false); const [active,setActive]=useState("home"); const [scrolled,setScrolled]=useState(false);
- useEffect(()=>{ const onScroll=()=>setScrolled(window.scrollY>24); onScroll(); window.addEventListener("scroll",onScroll,{passive:true}); return()=>window.removeEventListener("scroll",onScroll); },[]);
- useEffect(()=>{ const onKeyDown=(event:KeyboardEvent)=>{if(event.key==="Escape"){setOpen(false);document.getElementById("menu-button")?.focus()}};window.addEventListener("keydown",onKeyDown);return()=>window.removeEventListener("keydown",onKeyDown)},[]);
- useEffect(()=>{ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:"-30% 0px -60% 0px"}); document.querySelectorAll("main section[id]").forEach(s=>io.observe(s)); return ()=>io.disconnect(); },[]);
- return <header className={`site-header${scrolled?" is-scrolled":""}`}><div className="nav-wrap"><a className="brand" href="#home" aria-label="Duotek Software home"><Image src="/icons/duotek-mark.png" width="32" height="32" alt=""/><span><b>Duotek Software</b><small>DUBAI · UAE</small></span></a><nav className="desktop-nav" aria-label="Primary navigation">{links.map(([label,href])=><a key={href} className={active===href.slice(1)?"active":""} aria-current={active===href.slice(1)?"location":undefined} href={href}>{label}</a>)}</nav><a className="button button-orange nav-cta" aria-label="Start a Project" href="#enquiry" onClick={()=>track("start_project_click",{cta_location:"navigation"})}><span>Start a Project</span><ArrowRight size={15}/></a><button id="menu-button" className="menu-button" aria-label={open?"Close menu":"Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div>{open&&<nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">{links.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}<ArrowRight size={16}/></a>)}</nav>}</header>
+  return <SiteHeader />;
 }
-export function Hero() { return <section className="hero section-dark" id="home"><div className="container"><div className="eyebrow-row"><span>Digital Technology Practice · Duotek Group</span><span>Website Development Company in Dubai · UAE</span></div><div className="hero-grid"><h1 className="reveal">We design digital experiences that <em>mean business.</em></h1><div className="hero-copy reveal"><p>Duotek Software is a website design and development agency in Dubai, UAE. We create bespoke, high-performing websites and web applications that help businesses attract customers and grow online.</p><div className="button-row"><a className="button button-orange" href="#enquiry" onClick={()=>track("start_project_click",{cta_location:"hero"})}>Start a Project <ArrowRight size={16}/></a><a className="button button-outline" href="#work">Explore Our Work <ArrowDownRight size={16}/></a></div></div></div><div className="hero-visual reveal" data-parallax><picture><source type="image/webp" srcSet="/images/concept-hero-480.webp 480w, /images/concept-hero-768.webp 768w, /images/concept-hero-1024.webp 1024w, /images/concept-hero-1376.webp 1376w" sizes="(max-width: 760px) 100vw, 90vw"/><Image src="/images/concept-hero-1376.webp" width="1376" height="768" alt="Original Stitch concept showcase: layered website interfaces on a dark ink background" fetchPriority="high" unoptimized/></picture><div className="hero-caption"><span>Custom UI/UX Direction · Desktop & Mobile Web Architecture</span><span>Concept Showcase · Dubai Studio</span></div></div></div></section> }
-export function Work() { useEffect(()=>{const cards=[...document.querySelectorAll<HTMLElement>(".project")];if(!("IntersectionObserver" in window))return;const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const title=entry.target.querySelector("h3")?.textContent?.trim()||"Selected concept";track("portfolio_view",{project_name:title});observer.unobserve(entry.target)}}),{threshold:.35});cards.forEach(card=>observer.observe(card));return()=>observer.disconnect()},[]); return <section className="section linen" id="work"><div className="container"><div className="section-head"><div><span className="eyebrow">Selected Work · Concept Projects</span><h2>Crafted to stand apart in the market.</h2></div><p>These internal concept projects demonstrate art direction, typography and responsive website design. They are design demonstrations, not client engagements.</p></div><div className="projects">{[
- <article key="alcove" className="project project-feature"><a className="project-image" href="#enquiry"><picture><source type="image/webp" srcSet="/images/concept-alcove-480.webp 480w, /images/concept-alcove-768.webp 768w, /images/concept-alcove-1024.webp 1024w, /images/concept-alcove-1376.webp 1376w" sizes="(max-width: 760px) 100vw, 90vw"/><Image src="/images/concept-alcove-1376.webp" width="1376" height="768" alt="The Alcove hospitality concept website displayed on laptop and smartphone" loading="lazy" unoptimized/></picture><span>Concept Project</span></a><div className="project-meta"><span className="eyebrow">Concept 01<br/>Hospitality</span><h3>The Alcove <small>— Boutique Hospitality & Residences</small></h3><p>Architectural storytelling paired with high-contrast typography and a frictionless reservation journey across desktop and mobile.</p></div></article>,
- <article key="coffee" className="project project-split"><a className="project-image" href="#enquiry"><picture><source type="image/webp" srcSet="/images/concept-coffee-480.webp 480w, /images/concept-coffee-768.webp 768w, /images/concept-coffee-1024.webp 1024w, /images/concept-coffee-1376.webp 1376w" sizes="(max-width: 760px) 100vw, 60vw"/><Image src="/images/concept-coffee-1376.webp" width="1376" height="768" alt="Artisanal Coffee Co. e-commerce concept displayed on desktop and smartphone" loading="lazy" unoptimized/></picture><span>Concept Project</span></a><div className="project-text"><span className="eyebrow">Concept 02 · Retail & E-commerce</span><h3>Artisanal Coffee Co. — Retail & E-commerce</h3><p>Tactile product photography, editorial merchandising and a mobile storefront concept for specialty retail.</p><small>Services: E-commerce Development · Mobile Storefront</small></div></article>,
- <article key="vernacular" className="project project-split reverse"><div className="project-text"><span className="eyebrow">Concept 03 · Architecture</span><h3>The New Vernacular — Architecture Studio</h3><p>Asymmetric project navigation, architectural imagery and responsive editorial layouts for a design-led practice.</p><small>Services: Bespoke Web Design · Editorial Architecture</small></div><a className="project-image" href="#enquiry"><picture><source type="image/webp" srcSet="/images/concept-vernacular-480.webp 480w, /images/concept-vernacular-768.webp 768w, /images/concept-vernacular-1024.webp 1024w, /images/concept-vernacular-1376.webp 1376w" sizes="(max-width: 760px) 100vw, 60vw"/><Image src="/images/concept-vernacular-1376.webp" width="1376" height="768" alt="The New Vernacular architecture website concept displayed on desktop and mobile" loading="lazy" unoptimized/></picture><span>Concept Project</span></a></article> ]}</div></div></section> }
-export function Services() { const [selected,setSelected]=useState(0); const item=services[selected]; function choose(i:number){setSelected(i);track("service_select",{service_type:services[i].title});} return <section className="section services" id="services"><div className="container"><div className="section-head"><div><span className="eyebrow">Web Design Services in Dubai</span><h2>Web services built for commercial clarity.</h2></div><p>From business website development to custom web applications in the UAE, each project combines thoughtful design with practical, maintainable development.</p></div><div className="service-layout"><div className="service-list" role="tablist" aria-label="Website services">{services.map((s,i)=><button key={s.title} role="tab" aria-selected={selected===i} aria-controls="service-panel" id={`service-tab-${i}`} onClick={()=>choose(i)} onPointerEnter={e=>{if(e.pointerType==="mouse")choose(i)}} onKeyDown={e=>{if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();const next=(i+1)%services.length;choose(next);document.getElementById(`service-tab-${next}`)?.focus()} if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();const next=(i+services.length-1)%services.length;choose(next);document.getElementById(`service-tab-${next}`)?.focus()}}}><span>0{i+1}</span><b>{s.title}</b><ArrowRight size={17}/></button>)}</div><div className="service-panel" role="tabpanel" id="service-panel" aria-labelledby={`service-tab-${selected}`}><div className="service-panel-top"><span>Service 0{selected+1}</span><span>{item.tag}</span></div><h3>{item.title}</h3><p>{item.description}</p><small>{item.scope}</small><a className="button button-orange" href="#enquiry" onClick={()=>{window.dispatchEvent(new CustomEvent("duotek:select-service",{detail:item.title}));track("start_project_click",{cta_location:"service",service_type:item.title});}}>Discuss This Service <ArrowRight size={16}/></a></div></div><div className="service-seo-copy" aria-label="All website services">{services.map(s=><article key={s.title}><h3>{s.title}</h3><p>{s.description}</p><a href="#enquiry" onClick={()=>{window.dispatchEvent(new CustomEvent("duotek:select-service",{detail:s.title}));track("start_project_click",{cta_location:"service_description",service_type:s.title})}}>Enquire about {s.title}</a></article>)}</div></div></section> }
-export function Why() { return <section className="section section-dark why" id="why-duotek"><div className="container why-grid"><div className="why-intro"><span className="eyebrow">New Duotek Software</span><h2>Creative studio craft backed by serious engineering.</h2><div className="parent-note"><b>A digital practice of Duotek Group</b><p>Based in Dubai, we pair a focused website design practice with the experience of an established UAE technology group.</p></div></div><div className="pillars">{[["Bespoke design","A visual system and page composition shaped around your brand identity and commercial goals."],["Mobile-first development","Responsive layouts designed to work across smartphones, tablets and desktop screens."],["Performance-focused engineering","Lean front-end code and optimized media help pages load efficiently."],["Search engine visibility","Semantic HTML, clear heading hierarchy and technical SEO foundations help search engines understand your site."],["Conversion-focused user experiences","Clear value propositions and useful calls to action help visitors take the next step."],["Reliable technical foundations","Maintainable code, careful integrations and a considered architecture support future updates."],["Ongoing maintenance and support","Discuss ongoing website care, technical updates and support after launch."]] .map(([title,desc],i)=><article className={i===6?"pillar pillar-wide":"pillar"} key={title}><span>0{i+1} · {i===6?"Stewardship":""}</span><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section> }
-export function Process() { const steps=[["01","Discover","Align on your commercial goals, audience, content and technical requirements."],["02","Design","Create a visual direction and responsive layouts for desktop and mobile."],["03","Develop","Build fast, semantic and maintainable code, then connect agreed integrations."],["04","Launch & Support","Review the site across devices, prepare deployment and discuss ongoing care."]] as const; return <section className="section linen process" id="process"><div className="container process-grid"><div className="process-intro"><span className="eyebrow">Development Process</span><h2>Four disciplined stages from brief to launch.</h2><p>A clear, collaborative workflow keeps decisions visible through design, development and release.</p></div><ol>{steps.map(([n,t,d])=><li key={n}><span>{n} — {t}</span><h3>{t==="Discover"?"Align on commercial goals and architecture":t==="Design"?"Craft bespoke visual direction and responsive layouts":t==="Develop"?"Build fast, semantic and maintainable code":"Cross-device verification, deployment and ongoing care"}</h3><p>{d}</p></li>)}</ol></div></section> }
-export function FAQ() { return <section className="section faq" id="faq"><div className="container faq-grid"><div><span className="eyebrow">FAQ</span><h2>Practical answers before you start.</h2><p>Information about website design, development and support for businesses in Dubai and across the UAE.</p></div><div className="faq-list">{faqs.map(([q,a],i)=><details key={q} open={i===0}><summary>{q}<ChevronDown size={18}/></summary><p>{a}</p></details>)}</div></div></section> }
-export function Enquiry() { const [service,setService]=useState("");const [state,setState]=useState<"idle"|"sending"|"success"|"error">("idle");const [error,setError]=useState("");const started=useRef(false);const submitting=useRef(false);
- useEffect(()=>{const onRequest=(event:Event)=>{const value=(event as CustomEvent<string>).detail;if(services.some(x=>x.title===value))setService(value)};window.addEventListener("duotek:select-service",onRequest);return()=>window.removeEventListener("duotek:select-service",onRequest)},[]);
- async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();if(submitting.current)return;submitting.current=true;setState("sending");setError("");try{const form=e.currentTarget;const response=await fetch("https://api.web3forms.com/submit",{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}});const result=await response.json() as {success?:boolean;message?:string};if(!response.ok||!result.success)throw new Error(result.message||"Please try again or contact us directly.");track("generate_lead",{service_type:service||"Not specified",form_type:"software_website_enquiry"});setState("success");form.reset();setService("");}catch(err){setError(err instanceof Error?err.message:"Your enquiry could not be sent. Please try again.");setState("error");submitting.current=false}}
- return <section className="section linen enquiry" id="enquiry"><div className="container enquiry-grid"><div><span className="eyebrow">Project Enquiry</span><h2>Your next great website starts here.</h2><p>Tell us about your business and what you want your website to achieve. The Duotek team will review your requirements and follow up.</p><a className="whatsapp-card" href={whatsappUrl} target="_blank" rel="noreferrer" onClick={()=>track("whatsapp_click",{cta_location:"enquiry"})}><b>Prefer a direct conversation?</b><span>Message our Dubai team directly on WhatsApp.</span><i>WhatsApp us <ArrowRight size={15}/></i></a></div>{state==="success"?<div className="form-success" role="status"><Check/><h3>Thank you. Your enquiry is on its way.</h3><p>Our team will review your message and get back to you.</p><button type="button" className="text-button" onClick={()=>{submitting.current=false;started.current=false;setState("idle")}}>Send another enquiry</button></div>:<form className="enquiry-form" onSubmit={submit} onFocusCapture={()=>{if(!started.current){started.current=true;track("form_start",{form_type:"software_website_enquiry"})}}}><input type="hidden" name="access_key" value={site.web3formsKey}/><input type="hidden" name="subject" value="Duotek Software — Website Development Enquiry"/><input type="hidden" name="from_name" value="Duotek Software Website"/><input type="hidden" name="business_division" value="Duotek Software — Website Development"/><input type="checkbox" name="botcheck" className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true"/><label>Full name<input name="name" autoComplete="name" required placeholder="Your full name"/></label><label>Company name<input name="company" autoComplete="organization" required placeholder="Your company or brand"/></label><label>Email address<input type="email" name="email" autoComplete="email" required placeholder="name@company.ae"/></label><label>Phone number<input type="tel" name="phone" autoComplete="tel" required placeholder="+971 50 000 0000"/></label><label>Service required<select name="service" value={service} onChange={e=>setService(e.target.value)} required><option value="">Select a service</option>{services.map(s=><option key={s.title}>{s.title}</option>)}</select></label><label>Estimated project budget <small>(optional)</small><select name="budget"><option value="">Prefer to discuss</option><option>AED 15,000 – 30,000</option><option>AED 30,000 – 60,000</option><option>AED 60,000 – 120,000</option><option>AED 120,000+</option></select></label><label className="full-field">Project requirements<textarea name="requirements" rows={4} required placeholder="Tell us about your website goals, key pages and requirements."/></label>{state==="error"&&<p className="form-error full-field" role="alert">{error}</p>}<div className="form-foot full-field"><p>By submitting, you agree to our <a href="/privacy/">privacy notice</a>.</p><button className="button button-orange" type="submit" disabled={state==="sending"}>{state==="sending"?"Sending…":"Request a Quotation"}<ArrowRight size={16}/></button></div><div className="form-feedback full-field" aria-live="polite">{state==="sending"&&"Sending your enquiry…"}</div></form>}</div></section> }
-export function Footer() { return <footer className="footer section-dark"><div className="container"><div className="footer-grid"><div><a className="brand" href="#home"><Image src="/icons/duotek-mark.png" width="32" height="32" alt=""/><span><b>Duotek Software</b><small>DUBAI · UAE</small></span></a><p>Website design and development in Dubai, UAE — the digital technology practice of Duotek Group.</p><a className="parent-link" href={site.parentUrl} onClick={()=>track("parent_website_click",{cta_location:"footer"})}>Parent company: duotek.ae <ArrowRight size={14}/></a></div><div><b>Explore</b><a href="#work">Our Work</a><a href="#services">Services</a><a href="#why-duotek">Why Duotek</a><a href="#process">Process</a><a href="#faq">FAQ</a></div><div><b>Connect · Dubai, UAE</b><a href={`mailto:${site.email}`} onClick={()=>track("email_click",{cta_location:"footer"})}>{site.email}</a><a href={`tel:${site.phoneTel}`} onClick={()=>track("phone_click",{cta_location:"footer"})}>{site.phone}</a><div className="socials"><a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a><a href={site.facebook} target="_blank" rel="noreferrer">Facebook</a><a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={()=>track("whatsapp_click",{cta_location:"footer"})}>WhatsApp</a></div></div></div><div className="copyright"><span>© 2026 Duotek Software. All rights reserved.</span><a href="/privacy/">Privacy information</a><span>Dubai, United Arab Emirates</span></div></div></footer> }
-export function FloatingWhatsApp(){return <a className="floating-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Chat with Duotek Software on WhatsApp" onClick={()=>track("whatsapp_click",{cta_location:"floating"})}><WhatsAppIcon/> <span>WhatsApp</span></a>}
+export function Work() {
+  return <WorkShowcase />;
+}
+export function Why() {
+  return <AboutSection />;
+}
+export function FAQ() {
+  return <FaqSection />;
+}
+export function Enquiry() {
+  return <EnquirySection />;
+}
+export function Footer() {
+  return <FooterSection />;
+}
+export function FloatingWhatsApp(){return <a className="floating-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with Duotek Software on WhatsApp" onClick={()=>track("whatsapp_click",{cta_location:"floating"})}><WhatsAppIcon/> <span>WhatsApp</span></a>}
 function WhatsAppIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.95L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93a11.86 11.86 0 0 0-3.5-8.42ZM12.09 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.88 9.88 0 1 1 8.37 4.61Zm5.42-7.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.46-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.34.45-.5.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.66-1.6-.91-2.2-.24-.58-.48-.5-.66-.5h-.56c-.2 0-.52.07-.79.37-.27.3-1.03 1.01-1.03 2.46s1.06 2.85 1.2 3.05c.15.2 2.08 3.18 5.04 4.46.7.3 1.25.49 1.68.62.7.22 1.35.19 1.86.12.57-.09 1.75-.72 2-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>}
-export function ConsentBanner(){const[show,setShow]=useState(false);useEffect(()=>{const frame=requestAnimationFrame(()=>{let consent:string|null=null;try{consent=localStorage.getItem("duotek-analytics-consent")}catch{}setShow(!consent);if(consent==="accepted")loadAnalytics()});return()=>cancelAnimationFrame(frame)},[]);function choose(v:"accepted"|"rejected"){try{localStorage.setItem("duotek-analytics-consent",v)}catch{}setShow(false);if(v==="accepted")loadAnalytics()}return show?<aside className="consent"><div><b>Privacy choices</b><p>Optional analytics help us understand website use. Enquiry forms work without analytics. Read our <a href="/privacy/">privacy information</a>.</p></div><div><button onClick={()=>choose("rejected")}>Essential only</button><button onClick={()=>choose("accepted")}>Allow analytics</button></div></aside>:null}
-export function Motion(){useEffect(()=>{const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduced||!("IntersectionObserver" in window))return;document.documentElement.classList.add("js-motion");const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));document.querySelectorAll(".section-head, .project, .why-intro, .pillar, .process li, .faq-list details, .enquiry-form, .footer-grid > div").forEach(el=>{el.classList.add("reveal");io.observe(el)});const onScroll=()=>{document.querySelectorAll<HTMLElement>("[data-parallax]").forEach(el=>{if(innerWidth>760){const r=el.getBoundingClientRect();el.style.setProperty("--parallax",`${Math.max(-12,Math.min(12,(innerHeight/2-r.top)*.018))}px`)}})};window.addEventListener("scroll",onScroll,{passive:true});return()=>{io.disconnect();window.removeEventListener("scroll",onScroll)}},[]);return null}
+export function ConsentBanner() {
+  const [show, setShow] = useState(false);
+  const bannerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      let consent: string | null = null;
+      try {
+        consent = localStorage.getItem("duotek-analytics-consent");
+      } catch {}
+      setShow(!consent);
+      if (consent === "accepted") loadAnalytics();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  // Measure live banner height dynamically so floating controls avoid collisions without fixed magic numbers
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!show || !bannerRef.current) {
+      root.style.removeProperty("--consent-height");
+      return;
+    }
+
+    const syncHeight = () => {
+      if (bannerRef.current) {
+        root.style.setProperty("--consent-height", `${Math.ceil(bannerRef.current.offsetHeight)}px`);
+      }
+    };
+
+    syncHeight();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncHeight) : null;
+    ro?.observe(bannerRef.current);
+    window.addEventListener("resize", syncHeight, { passive: true });
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", syncHeight);
+      root.style.removeProperty("--consent-height");
+    };
+  }, [show]);
+
+  function choose(v: "accepted" | "rejected") {
+    try {
+      localStorage.setItem("duotek-analytics-consent", v);
+    } catch {}
+    setShow(false);
+    if (v === "accepted") loadAnalytics();
+  }
+
+  return show ? (
+    <aside ref={bannerRef} className="consent" aria-label="Privacy preferences">
+      <div>
+        <b>Privacy choices</b>
+        <p>
+          Optional analytics help us understand website use. Enquiry forms work without analytics. Read our{" "}
+          <a href="/privacy/">Privacy Policy</a>.
+        </p>
+      </div>
+      <div>
+        <button type="button" onClick={() => choose("rejected")}>
+          Essential only
+        </button>
+        <button type="button" onClick={() => choose("accepted")}>
+          Allow analytics
+        </button>
+      </div>
+    </aside>
+  ) : null;
+}
