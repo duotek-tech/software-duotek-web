@@ -38,6 +38,17 @@ if (!html.includes('"@type":"OfferCatalog"') || !html.includes('"@type":"Breadcr
 if (!html.includes("https://software.duotek.ae/images/og-software.jpg")) {
   throw new Error("Static export HTML is missing dedicated https://software.duotek.ae/images/og-software.jpg metadata");
 }
+if (!html.includes("Custom websites, mobile apps, e-commerce and business software in Dubai and the UAE. Part of Duotek Group.")) {
+  throw new Error("Static export HTML is missing shortened Open Graph / Twitter description");
+}
+const llmsBuf = await readFile(path.join(root, "llms.txt"));
+if ([...llmsBuf].some((byte) => byte > 127)) {
+  throw new Error("out/llms.txt must contain strictly ASCII/UTF-8 safe characters");
+}
+const htaccessText = await readFile(path.join(root, ".htaccess"), "utf8");
+if (!htaccessText.includes("AddDefaultCharset UTF-8") || !htaccessText.includes("AddCharset utf-8")) {
+  throw new Error("out/.htaccess is missing UTF-8 charset directives for static text files");
+}
 if (html.includes("og-parent.jpg")) {
   throw new Error("Obsolete og-parent.jpg reference found in exported HTML");
 }

@@ -7,6 +7,7 @@ Execute immediately after deploying the `production` branch to the dedicated Hos
 ## 1. Domain, Routing, SSL & `.htaccess` Smoke Checks
 
 - [ ] **Deploy Fingerprint**: Confirm `https://software.duotek.ae/RELEASE.txt` matches the expected GitHub Actions `source_commit` and `workflow_run`.
+- [x] **Parent Website Linking**: Parent website linking between `software.duotek.ae` and `https://duotek.ae/` verified post-launch (`2026-12-16`).
 - [ ] **Parent Isolation**: Verify `https://duotek.ae/` remains completely unchanged.
 - [ ] **SSL & HTTPS Redirects**:
   - `http://software.duotek.ae/` → `301` redirect to `https://software.duotek.ae/`.
@@ -25,12 +26,10 @@ Execute immediately after deploying the `production` branch to the dedicated Hos
 
 ## 2. Production-Domain Enquiry Smoke Test (Web3Forms)
 
-The access key (`ed095505-2274-421f-b147-0297765afcc6`), dashboard receipt, and email delivery to `sales@duotek.ae` have already been verified by the project owner (`RB-04` Closed). Complete one quick smoke test on the live domain (`https://software.duotek.ae/#enquiry`):
+The access key (`ed095505-2274-421f-b147-0297765afcc6`), dashboard receipt, email delivery to `sales@duotek.ae` (`RB-04` Closed), and live production submission on `https://software.duotek.ae/#enquiry` have been confirmed (`2026-12-16`). Keep multi-chip & dark autofill spot-checks recorded:
 
-- [ ] Select multiple service chips (e.g. `Website Design & Development` + `Mobile Application Development`) and fill required fields (confirm browser autofill retains dark `#1B1B1B` fill and `#F4F2EE` text).
-- [ ] Submit and verify HTTP `200` `{ success: true }` response from `https://api.web3forms.com/submit`.
-- [ ] Confirm in-page success state renders (`"Thank you. Your enquiry is on its way."`) and resets form cleanly.
-- [ ] Confirm live submission payload (`service` list) arrives in Web3Forms / `sales@duotek.ae` from the production domain.
+- [x] **Live Production Enquiry Submission (`https://software.duotek.ae/#enquiry`)**: Confirmed live enquiry submission, Web3Forms acceptance, dashboard receipt, and delivery to `sales@duotek.ae` (`2026-12-16`).
+- [ ] Confirm browser autofill retains dark `#1B1B1B` fill and `#F4F2EE` text in Chrome/Safari autofill testing.
 
 ---
 
@@ -50,9 +49,9 @@ Note: [lib/analytics.ts](file:///Users/nadeerep/my_projects/software.duotek-web/
 
 ## 4. Production SEO, Structured Data & Open Graph Checks
 
-- [ ] Verify `https://software.duotek.ae/robots.txt`, `https://software.duotek.ae/sitemap.xml`, and `https://software.duotek.ae/llms.txt` return HTTP `200`.
+- [ ] Verify `https://software.duotek.ae/robots.txt`, `https://software.duotek.ae/sitemap.xml`, and `https://software.duotek.ae/llms.txt` return HTTP `200`, and confirm `llms.txt` serves `Content-Type: text/plain; charset=utf-8` with clean hyphenated text after redeploying the UTF-8 fix.
 - [ ] Test `https://software.duotek.ae/` in **Google Rich Results Test** (confirm valid `Organization`, `WebSite`, `OfferCatalog`, `Service`, `BreadcrumbList`, and `FAQPage` parsing with zero errors).
-- [ ] Test `https://software.duotek.ae/` in **OpenGraph / Facebook Sharing Debugger**, **LinkedIn Post Inspector**, and **WhatsApp link preview** — verify [og-software.jpg](file:///Users/nadeerep/my_projects/software.duotek-web/public/images/og-software.jpg) renders cleanly (`1200×630`).
+- [x] **Open Graph Preview Verification**: Verified dedicated `1200×630` card [og-software.jpg](file:///Users/nadeerep/my_projects/software.duotek-web/public/images/og-software.jpg) on `https://software.duotek.ae/` (`2026-12-16`). Recheck shortened OG/Twitter description after redeploy (`"Custom websites, mobile apps, e-commerce and business software in Dubai and the UAE. Part of Duotek Group."`).
 - [ ] Add & verify `https://software.duotek.ae/` as its own dedicated property in **Google Search Console** (separate from `duotek.ae`).
 - [ ] Submit `https://software.duotek.ae/sitemap.xml` and run URL Inspection on `https://software.duotek.ae/`. *(Submitting a sitemap requests discovery and does not itself confirm indexing; monitor Search Console coverage separately.)*
 

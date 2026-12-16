@@ -1,6 +1,11 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_mime.c>
+  AddCharset utf-8 .html .css .js .xml .txt .svg .json
+</IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On

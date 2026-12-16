@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Websites, Mobile Apps & Software Dubai | Duotek Software",
     description:
-      "Websites, iOS & Android mobile apps, e-commerce stores and custom business software engineered in Dubai, UAE by Duotek Software.",
+      "Custom websites, mobile apps, e-commerce and business software in Dubai and the UAE. Part of Duotek Group.",
     url: site.url,
     siteName: site.name,
     locale: "en_AE",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Websites, Mobile Apps & Software Dubai | Duotek Software",
     description:
-      "Websites, mobile apps, e-commerce stores and custom business software engineered in Dubai, UAE by Duotek Software.",
+      "Custom websites, mobile apps, e-commerce and business software in Dubai and the UAE. Part of Duotek Group.",
     images: [site.ogImage],
   },
   icons: { icon: "/favicon.ico", apple: "/icons/apple-touch-icon.png" },
