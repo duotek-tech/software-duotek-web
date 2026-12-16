@@ -85,3 +85,27 @@ Controlled performance, accessibility, CLS, responsive media, and Agentic Browsi
 - All applicable scored Agentic Browsing audits (`agent-accessibility-tree`, `cumulative-layout-shift`, `llms-txt`) now pass (`100%` / `3/3`). Optional emerging experimental specs (`WebMCP` form/tool registration, `ARD` manifests) remain intentionally omitted until formal standards stabilize and require no backend endpoints.
 - **Google Indexing vs Request**: Search Console verification (`google813758c08800d8a7.html`), sitemap submission, and homepage indexing requests are complete; actual Google search indexing progresses asynchronously over Googlebot's crawl cycle.
 - **Unmodifiable Framework Polyfill (`~12 KiB`)**: Next.js framework chunk `794` bundles `polyfill-module.js` unconditionally; left untouched per safety guidelines.
+
+---
+
+## 7. Live Production Verification & Owner Sign-Off (`2026-12-16`, Commit `9ebe91f`)
+
+After deploying commit `9ebe91fe89d70856976645dcc8c56b289b91f127` (`workflow_run=49856758656`) via automated GitHub Actions → Hostinger CI/CD, live PageSpeed Insights and production routing/analytics checks confirmed the following results on `https://software.duotek.ae/`:
+
+### Owner-Confirmed Live PageSpeed Insights Results (vs Pre-Phase E PSI Baseline)
+
+| Metric / Category | Mobile Baseline | Mobile Post-Phase E | Desktop Baseline | Desktop Post-Phase E |
+| --- | --- | --- | --- | --- |
+| **Performance** | `88` | **`98`** | `96` | **`98`** |
+| **Accessibility** | `97` | **`100`** | `100` | **`100`** |
+| **Best Practices** | `100` | **`100`** | `100` | **`100`** |
+| **SEO** | `100` | **`100`** | `100` | **`100`** |
+| **Agentic Browsing** | `2/4` | **`3/3`** | `1/4` | **`3/3`** |
+| **FCP** | `1.1s` | **`1.1s`** | `0.4s` | **`0.3s`** |
+| **LCP** | `3.7s` | **`1.1s`** | `0.8s` | **`0.7s`** |
+| **TBT** | `0ms` | **`0ms`** | `0ms` | **`40ms`** |
+| **CLS** | `0.027` | **`0`** | `0.001` | **`0.001`** |
+| **Speed Index** | `3.6s` | **`4.0s`** | `1.9s` | **`1.4s`** |
+
+- **Live Routing & Protocol Verification (`9ebe91f`)**: Verified `https://software.duotek.ae/privacy/` (`HTTP 200`), `https://software.duotek.ae/nonexistent-test-route-404/` (genuine `HTTP 404` with `PAGE NOT FOUND` body), `llms.txt` (`Content-Type: text/plain; charset=UTF-8` with Markdown links), `robots.txt` (`200`), `sitemap.xml` (`200`), `google813758c08800d8a7.html` (`200`), and live Chromium `verify_live_prod.mjs` (`0` pre-consent/rejected GA requests, `200`/`204` consented `/g/collect`, `0` console warnings or page errors).
+- **Additional Owner Sign-Offs**: Google Rich Results Test (`3` valid items; optional address warning accepted non-blocking), Schema.org Validator (`0` errors, `0` warnings), GA4 Realtime + `generate_lead` Key Event, Web3Forms submission & email delivery, Search Console verification + sitemap submission + indexing request (actual crawl indexing pending), and automated CI/CD → Hostinger deployment. See full sign-off in [FINAL-PRODUCTION-REPORT.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/FINAL-PRODUCTION-REPORT.md).

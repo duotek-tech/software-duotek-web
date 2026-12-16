@@ -2,6 +2,8 @@
 
 This project exports a standalone static site (`output: "export"`) for the dedicated `https://software.duotek.ae/` subdomain document root. It never touches the separate `duotek.ae` parent website or its deployment root.
 
+> **Live Status (`2026-12-16`)**: Initial release and automated GitHub Actions (`production`) → Hostinger deployment are live and signed off in [FINAL-PRODUCTION-REPORT.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/FINAL-PRODUCTION-REPORT.md). Keep `HOSTINGER_AUTODEPLOY_ENABLED = true` only when `main` auto-deploys are explicitly intended.
+
 ## Before Triggering Release
 
 1. Source artwork originals live outside `public/` under `assets/projects-originals/` and `assets/services-originals/`. Active production WebP/JPEG/PNG assets reside in `public/` (`public/images/`, `public/services/`, `public/projects/`, `public/icons/`).

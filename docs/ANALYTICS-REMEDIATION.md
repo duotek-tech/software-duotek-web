@@ -67,3 +67,9 @@ After dispatching [deploy.yml](file:///Users/nadeerep/my_projects/software.duote
    - Open **GA4 (`Duotek UAE`) → Reports → Realtime** to verify active user count increments and events appear.
    - Open **GA4 → Admin → DebugView** (with GA Debugger extension) to verify `business_division: "software"` & `page_hostname: "software.duotek.ae"` event parameters.
    - Verify **Data Filters** (ensure internal traffic filters are not excluding the tester's IP while testing) and **Google Tag Destination Settings** under Admin → Data Streams (`G-VCD0B7H0G0`).
+
+---
+
+## 5. Production Sign-Off Update (`2026-12-16`)
+
+Owner verification on live `https://software.duotek.ae/` confirmed **GA4 Realtime tracking is working**, the **`generate_lead` event is verified**, and the **`generate_lead` Key Event is configured** (see [FINAL-PRODUCTION-REPORT.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/FINAL-PRODUCTION-REPORT.md) and [POST-LAUNCH-CHECKLIST.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/POST-LAUNCH-CHECKLIST.md)).
