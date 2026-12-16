@@ -3,8 +3,13 @@ import path from "node:path";
 
 const root = path.resolve("out");
 
-for (const file of ["index.html", "404.html", "sitemap.xml", "robots.txt", ".htaccess", "privacy/index.html"]) {
+for (const file of ["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "google813758c08800d8a7.html", ".htaccess", "privacy/index.html"]) {
   await access(path.join(root, file));
+}
+
+const gscVerification = await readFile(path.join(root, "google813758c08800d8a7.html"), "utf8");
+if (gscVerification !== "google-site-verification: google813758c08800d8a7.html") {
+  throw new Error("out/google813758c08800d8a7.html contents do not match the original Google Search Console verification token");
 }
 
 const html = await readFile(path.join(root, "index.html"), "utf8");

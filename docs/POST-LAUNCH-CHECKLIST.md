@@ -50,7 +50,7 @@ Note: [lib/analytics.ts](file:///Users/nadeerep/my_projects/software.duotek-web/
 - [ ] Verify `https://software.duotek.ae/robots.txt`, `https://software.duotek.ae/sitemap.xml`, and `https://software.duotek.ae/llms.txt` return HTTP `200`, and confirm `llms.txt` serves `Content-Type: text/plain; charset=utf-8` with clean hyphenated text after redeploying the UTF-8 fix.
 - [ ] Test `https://software.duotek.ae/` in **Google Rich Results Test** (confirm valid `Organization`, `WebSite`, `OfferCatalog`, `Service`, `BreadcrumbList`, and `FAQPage` parsing with zero errors).
 - [x] **Open Graph Preview Verification**: Verified dedicated `1200×630` card [og-software.jpg](file:///Users/nadeerep/my_projects/software.duotek-web/public/images/og-software.jpg) on `https://software.duotek.ae/` (`2026-12-16`). Recheck shortened OG/Twitter description after redeploy (`"Custom websites, mobile apps, e-commerce and business software in Dubai and the UAE. Part of Duotek Group."`).
-- [ ] Add & verify `https://software.duotek.ae/` as its own dedicated property in **Google Search Console** (separate from `duotek.ae`).
+- [ ] Verify `https://software.duotek.ae/google813758c08800d8a7.html` returns HTTP `200` with exact `google-site-verification: google813758c08800d8a7.html` content and confirm ownership in **Google Search Console** as a dedicated property for `https://software.duotek.ae/` (separate from `duotek.ae`).
 - [ ] Submit `https://software.duotek.ae/sitemap.xml` and run URL Inspection on `https://software.duotek.ae/`. *(Submitting a sitemap requests discovery and does not itself confirm indexing; monitor Search Console coverage separately.)*
 
 ---

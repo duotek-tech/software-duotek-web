@@ -43,6 +43,7 @@ Verified directly against compiled static output (`out/`):
 - **`robots.txt`**: `Allow: /` with explicit `Sitemap: https://software.duotek.ae/sitemap.xml`. Zero blocking of CSS, JS, fonts, or images.
 - **`sitemap.xml`**: Contains `https://software.duotek.ae/` cleanly (`lastmod: 2026-12-16`). Trailing slash configuration matches `trailingSlash: true` in [next.config.ts](file:///Users/nadeerep/my_projects/software.duotek-web/next.config.ts) and Apache rewrite rules in [public/.htaccess](file:///Users/nadeerep/my_projects/software.duotek-web/public/.htaccess).
 - **HTTPS & Canonical Host Redirects**: Configured in `.htaccess` (`301` redirect forcing `https://software.duotek.ae`), isolated strictly to `software.duotek.ae` without altering parent `duotek.ae`.
+- **Google Search Console Verification (`software.duotek.ae` Only)**: Verified via static HTML ownership file [google813758c08800d8a7.html](file:///Users/nadeerep/my_projects/software.duotek-web/public/google813758c08800d8a7.html) (`google-site-verification: google813758c08800d8a7.html`), exported verbatim to `out/google813758c08800d8a7.html` and guarded on every build by [check-export.mjs](file:///Users/nadeerep/my_projects/software.duotek-web/scripts/check-export.mjs) so future releases preserve Search Console ownership cleanly.
 - **Custom 404 Handling**: `ErrorDocument 404 /404.html` renders styled dark-theme `out/404.html`.
 
 ## 5. Structured Data (`JSON-LD @graph`)
