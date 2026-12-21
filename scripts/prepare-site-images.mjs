@@ -60,6 +60,8 @@ const requiredActiveAssets = [
   "public/services/service-05-redesign-768.webp",
   "public/services/service-06-maintenance.webp",
   "public/services/service-06-maintenance-768.webp",
+  "public/services/service-07-mobile.webp",
+  "public/services/service-07-mobile-768.webp",
   "public/projects/sakura-labs.webp",
   "public/projects/sakura-labs-960.webp",
   "public/projects/sakura-labs-mobile.webp",

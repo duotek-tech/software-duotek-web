@@ -14,8 +14,12 @@ interface ServiceVisualSpec {
   lead: string;
   accent: string;
   src: string;
-  src768: string;
+  srcSmall: string;
+  smallWidth: number;
+  width: number;
+  height: number;
   alt: string;
+  fit?: "cover" | "contain";
 }
 
 const SERVICE_VISUALS: readonly ServiceVisualSpec[] = [
@@ -23,55 +27,84 @@ const SERVICE_VISUALS: readonly ServiceVisualSpec[] = [
     lead: "Beyond ordinary",
     accent: "websites.",
     src: "/services/service-01-website.webp",
-    src768: "/services/service-01-website-768.webp",
+    srcSmall: "/services/service-01-website-768.webp",
+    smallWidth: 768,
+    width: 1448,
+    height: 1086,
     alt: "Desktop browser and mobile adaptation for The Alcove coastal residences website design and development showcase",
   },
   {
     lead: "Structured B2B",
     accent: "authority.",
     src: "/services/service-02-corporate.webp",
-    src768: "/services/service-02-corporate-768.webp",
+    srcSmall: "/services/service-02-corporate-768.webp",
+    smallWidth: 768,
+    width: 1448,
+    height: 1086,
     alt: "Emirates Holdings corporate website concept displayed across desktop and mobile screens",
   },
   {
     lead: "Online retail built",
     accent: "to convert.",
     src: "/services/service-03-ecommerce.webp",
-    src768: "/services/service-03-ecommerce-768.webp",
+    srcSmall: "/services/service-03-ecommerce-768.webp",
+    smallWidth: 768,
+    width: 1448,
+    height: 1086,
     alt: "The Alcove Store e-commerce storefront and mobile product purchasing experience",
   },
   {
     lead: "Software shaped",
     accent: "to workflow.",
     src: "/services/service-04-webapps.webp",
-    src768: "/services/service-04-webapps-768.webp",
+    srcSmall: "/services/service-04-webapps-768.webp",
+    smallWidth: 768,
+    width: 1448,
+    height: 1086,
     alt: "WorkSpace custom web application dashboard and workflow automation mobile view",
   },
   {
     lead: "Intentional",
     accent: "digital renewal.",
     src: "/services/service-05-redesign.webp",
-    src768: "/services/service-05-redesign-768.webp",
+    srcSmall: "/services/service-05-redesign-768.webp",
+    smallWidth: 768,
+    width: 1448,
+    height: 1086,
     alt: "Before and after website redesign transformation across desktop and mobile",
   },
   {
     lead: "Ongoing care,",
     accent: "built reliably.",
     src: "/services/service-06-maintenance.webp",
-    src768: "/services/service-06-maintenance-768.webp",
+    srcSmall: "/services/service-06-maintenance-768.webp",
+    smallWidth: 768,
+    width: 1448,
+    height: 1086,
     alt: "Website maintenance, uptime monitoring and support console across desktop and mobile",
+  },
+  {
+    lead: "Mobile apps built",
+    accent: "to perform.",
+    src: "/services/service-07-mobile.webp",
+    srcSmall: "/services/service-07-mobile-768.webp",
+    smallWidth: 768,
+    width: 1140,
+    height: 941,
+    alt: "Three smartphones showing a home healthcare app with services, home and booking screens",
+    fit: "contain",
   },
 ];
 
-const DESKTOP_STEP_TARGETS = [0.02, 0.22, 0.41, 0.6, 0.79, 0.96] as const;
+const DESKTOP_STEP_TARGETS = [0.02, 0.21, 0.36, 0.5, 0.64, 0.79, 0.96] as const;
+
+const ENQUIRY_SERVICE_BRIDGE: Record<string, string> = {
+  "Custom Software & Web Applications": "Custom Software / Web Applications",
+  "Mobile App Development": "Mobile Application Development",
+};
 
 function indexFromProgress(progress: number): number {
-  if (progress < 0.14) return 0;
-  if (progress < 0.32) return 1;
-  if (progress < 0.5) return 2;
-  if (progress < 0.68) return 3;
-  if (progress < 0.86) return 4;
-  return 5;
+  return Math.min(services.length - 1, Math.max(0, Math.floor(progress * services.length)));
 }
 
 const preloadedUrls = new Set<string>();
@@ -80,7 +113,7 @@ function preloadServiceIndex(idx: number) {
   if (typeof window === "undefined") return;
   const spec = SERVICE_VISUALS[idx];
   if (!spec) return;
-  const url = window.matchMedia("(max-width: 767px)").matches ? spec.src768 : spec.src;
+  const url = window.matchMedia("(max-width: 767px)").matches ? spec.srcSmall : spec.src;
   if (preloadedUrls.has(url)) return;
   preloadedUrls.add(url);
   const img = new window.Image();
@@ -99,13 +132,13 @@ function ServiceVisualSurface({
   eager?: boolean;
 }) {
   return (
-    <div className="svc-visual-surface">
+    <div className={`svc-visual-surface${visual.fit === "contain" ? " is-contain" : ""}`}>
       <img
-        src={visual.src768}
-        srcSet={`${visual.src768} 768w, ${visual.src} 1448w`}
+        src={visual.srcSmall}
+        srcSet={`${visual.srcSmall} ${visual.smallWidth}w, ${visual.src} ${visual.width}w`}
         sizes="(max-width: 767px) 92vw, (max-width: 1200px) 48vw, 660px"
-        width={1448}
-        height={1086}
+        width={visual.width}
+        height={visual.height}
         alt={visual.alt}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
@@ -225,10 +258,12 @@ export function Services() {
           scrub: true,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            const fillScale = Math.max(1 / 6, 1 / 6 + self.progress * (5 / 6));
+            const count = services.length;
+            const minScale = 1 / count;
+            const fillScale = Math.max(minScale, minScale + self.progress * (1 - minScale));
             bar.style.transform = `scaleX(${fillScale})`;
 
-            const stepLocal = (self.progress * 6) % 1;
+            const stepLocal = (self.progress * count) % 1;
             const driftTilt = (stepLocal - 0.5) * -2.2;
             deck.style.setProperty("--svc-drift-ry", `${driftTilt.toFixed(2)}deg`);
 
@@ -250,7 +285,8 @@ export function Services() {
           scrub: true,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            const fillScale = Math.max(1 / 6, 1 / 6 + self.progress * (5 / 6));
+            const minScale = 1 / services.length;
+            const fillScale = Math.max(minScale, minScale + self.progress * (1 - minScale));
             mobBar.style.transform = `scaleX(${fillScale})`;
 
             if (Date.now() < manualLockUntilRef.current) return;
@@ -283,10 +319,11 @@ export function Services() {
 
     const isMobileViewport = window.matchMedia("(max-width: 959px)").matches;
     const targetProgress = DESKTOP_STEP_TARGETS[clamped];
+    const minScale = 1 / services.length;
 
     if (isMobileViewport) {
       if (mobProgressRef.current) {
-        mobProgressRef.current.style.transform = `scaleX(${Math.max(1 / 6, 1 / 6 + targetProgress * (5 / 6))})`;
+        mobProgressRef.current.style.transform = `scaleX(${Math.max(minScale, minScale + targetProgress * (1 - minScale))})`;
       }
       const mobRunway = mobRunwayRef.current;
       if (!mobRunway || !syncScroll) return;
@@ -310,7 +347,7 @@ export function Services() {
     const targetY = runwayAbsTop - stickyTopOffset + targetProgress * travel;
 
     if (progressBarRef.current) {
-      progressBarRef.current.style.transform = `scaleX(${Math.max(1 / 6, 1 / 6 + targetProgress * (5 / 6))})`;
+      progressBarRef.current.style.transform = `scaleX(${Math.max(minScale, minScale + targetProgress * (1 - minScale))})`;
     }
 
     manualLockUntilRef.current = Date.now() + 750;
@@ -339,12 +376,16 @@ export function Services() {
   };
 
   const handleDiscuss = (title: string) => {
-    window.dispatchEvent(new CustomEvent("duotek:select-service", { detail: title }));
+    const enquiryTarget = ENQUIRY_SERVICE_BRIDGE[title] ?? title;
+    window.dispatchEvent(new CustomEvent("duotek:select-service", { detail: enquiryTarget }));
     track("start_project_click", { cta_location: "service", service_type: title });
   };
 
   const activeService = services[active];
   const activeVisual = SERVICE_VISUALS[active];
+  const initialProgressScale = (1 / services.length).toFixed(4);
+  const activeCountLabel = String(active + 1).padStart(2, "0");
+  const totalCountLabel = String(services.length).padStart(2, "0");
 
   return (
     <section ref={sectionRef} className="services-stage" id="services">
@@ -370,36 +411,38 @@ export function Services() {
 
             <div className="services-showcase-split">
               <div className="services-left-rail">
-                <div className="svc-selector-list" role="tablist" aria-label="Services index">
+                <div className="svc-selector-list" role="group" aria-label="Services index">
                   {services.map((service, i) => {
                     const isSelected = active === i;
                     return (
-                      <button
-                        key={service.title}
-                        type="button"
-                        role="tab"
-                        id={`svc-tab-${i}`}
-                        aria-selected={isSelected}
-                        aria-controls={`svc-desktop-panel-${i}`}
-                        className={`svc-selector-btn${isSelected ? " is-active" : ""}`}
-                        onClick={() => selectService(i)}
-                        onKeyDown={(e) => {
-                          if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-                            e.preventDefault();
-                            const next = (i + 1) % services.length;
-                            selectService(next);
-                            document.getElementById(`svc-tab-${next}`)?.focus();
-                          } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-                            e.preventDefault();
-                            const prev = (i - 1 + services.length) % services.length;
-                            selectService(prev);
-                            document.getElementById(`svc-tab-${prev}`)?.focus();
-                          }
-                        }}
-                      >
-                        <span className="svc-selector-num">0{i + 1}</span>
-                        <span className="svc-selector-name">{service.title}</span>
-                      </button>
+                      <h3 key={service.title} className="svc-selector-heading">
+                        <button
+                          type="button"
+                          id={`svc-tab-${i}`}
+                          aria-pressed={isSelected}
+                          aria-controls={`svc-desktop-panel-${i}`}
+                          className={`svc-selector-btn${isSelected ? " is-active" : ""}`}
+                          onClick={() => selectService(i)}
+                          onKeyDown={(e) => {
+                            if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                              e.preventDefault();
+                              const next = (i + 1) % services.length;
+                              selectService(next);
+                              document.getElementById(`svc-tab-${next}`)?.focus();
+                            } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                              e.preventDefault();
+                              const prev = (i - 1 + services.length) % services.length;
+                              selectService(prev);
+                              document.getElementById(`svc-tab-${prev}`)?.focus();
+                            }
+                          }}
+                        >
+                          <span className="svc-selector-num" aria-hidden="true">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="svc-selector-name">{service.title}</span>
+                        </button>
+                      </h3>
                     );
                   })}
                 </div>
@@ -412,14 +455,14 @@ export function Services() {
                       <div
                         key={service.title}
                         id={`svc-desktop-panel-${i}`}
-                        role="tabpanel"
+                        role="group"
                         aria-labelledby={`svc-tab-${i}`}
                         className={`svc-thesis-slide${isActive ? " is-active" : ""}`}
                         aria-hidden={!isActive}
                       >
-                        <h3 className="svc-thesis-heading">
+                        <p className="svc-thesis-heading">
                           <span>{visual.lead}</span> <em>{visual.accent}</em>
-                        </h3>
+                        </p>
                         <p>{service.description}</p>
                         <div className="svc-thesis-foot">
                           <span className="svc-scope">{service.scope}</span>
@@ -466,11 +509,11 @@ export function Services() {
                 <span
                   ref={progressBarRef}
                   className="services-progress-fill"
-                  style={{ transform: "scaleX(0.1667)" }}
+                  style={{ transform: `scaleX(${initialProgressScale})` }}
                 />
               </div>
               <span className="services-progress-count" aria-live="polite">
-                0{active + 1} / 0{services.length}
+                {`${activeCountLabel} / ${totalCountLabel}`}
               </span>
             </div>
           </div>
@@ -625,11 +668,11 @@ export function Services() {
                   <span
                     ref={mobProgressRef}
                     className="services-progress-fill"
-                    style={{ transform: "scaleX(0.1667)" }}
+                    style={{ transform: `scaleX(${initialProgressScale})` }}
                   />
                 </div>
                 <span className="services-progress-count" aria-live="polite">
-                  0{active + 1} / 0{services.length}
+                  {`${activeCountLabel} / ${totalCountLabel}`}
                 </span>
               </div>
             </div>

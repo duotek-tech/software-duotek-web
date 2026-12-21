@@ -16,7 +16,9 @@ const html = await readFile(path.join(root, "index.html"), "utf8");
 for (const text of [
   "BUILD",
   "DIFFERENT.",
-  "We design and engineer websites, mobile applications and custom software for ambitious businesses in Dubai and beyond.",
+  "WEBSITES, MOBILE APPS &amp; CUSTOM SOFTWARE · DUBAI, UAE",
+  "Duotek Software is the web, mobile app and custom software development team of Duotek Group. We design and build digital products for businesses in Dubai and across the UAE.",
+  "Duotek International LLC",
   "Sakura Labs",
   "Dr. Plus Home Healthcare",
   "Dr Plus Team",
@@ -28,6 +30,9 @@ for (const text of [
   "DUOTEK",
   "Website Design &amp; Development",
   "Business &amp; Corporate Websites",
+  "Custom Software &amp; Web Applications",
+  "Mobile App Development",
+  "01 / 07",
 ]) {
   if (!html.includes(text)) {
     throw new Error(`Export is missing expected content: ${text}`);
@@ -113,6 +118,7 @@ const requiredServiceAssets = [
   "service-04-webapps",
   "service-05-redesign",
   "service-06-maintenance",
+  "service-07-mobile",
 ].flatMap((slug) => [`${slug}.webp`, `${slug}-768.webp`]);
 const missingServiceAssets = requiredServiceAssets.filter((name) => !serviceFiles.includes(name));
 if (missingServiceAssets.length) {

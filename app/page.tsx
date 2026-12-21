@@ -39,22 +39,10 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico", apple: "/icons/apple-touch-icon.png" },
 };
 
-const serviceCatalogEntries = [
-  ...services.map((service) => ({
-    name: service.title,
-    description: service.description,
-  })),
-  {
-    name: "Mobile Application Development",
-    description:
-      "Native and cross-platform iOS and Android mobile applications tailored to customer booking experiences and enterprise workforce workflows.",
-  },
-  {
-    name: "Custom Software Development & API Integrations",
-    description:
-      "Bespoke business software, browser-based operational platforms, customer portals and API integrations with payment gateways, CRMs and ERPs.",
-  },
-] as const;
+const serviceCatalogEntries = services.map((service) => ({
+  name: service.title,
+  description: service.description,
+}));
 
 const serviceNodes = serviceCatalogEntries.map((entry) => ({
   "@type": "Service",

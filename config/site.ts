@@ -1,6 +1,6 @@
 export const site = {
   name: "Duotek Software",
-  legalName: "DUOTEK Information Technologies LLC",
+  legalName: "Duotek International LLC",
   parent: "Duotek Group",
   url: "https://software.duotek.ae/",
   parentUrl: "https://duotek.ae/",

@@ -800,7 +800,7 @@ export function HeroStage() {
           <div className="hero-editorial-stack">
             <div ref={eyebrowEnterRef} className="hero-eyebrow-enter">
               <span ref={metaRef} className="hero-studio-eyebrow">
-                INDEPENDENT DIGITAL STUDIO · DUBAI, UAE
+                WEBSITES, MOBILE APPS &amp; CUSTOM SOFTWARE · DUBAI, UAE
               </span>
             </div>
 
@@ -823,8 +823,9 @@ export function HeroStage() {
                 <em>Build without limits.</em>
               </p>
               <p ref={subcopyRef} className="hero-subcopy">
-                We design and engineer websites, mobile applications and custom
-                software for ambitious businesses in Dubai and beyond.
+                Duotek Software is the web, mobile app and custom software
+                development team of Duotek Group. We design and build digital
+                products for businesses in Dubai and across the UAE.
               </p>
               <div ref={ctaRowRef} className="hero-cta-row">
                 <a

@@ -4688,7 +4688,7 @@ html[data-hero-prep="1"] .hero-line-inner {
 
 .services-desktop-runway {
   position: relative;
-  height: 295vh;
+  height: 335vh;
 }
 
 .services-sticky-frame {
@@ -4778,12 +4778,19 @@ html[data-hero-prep="1"] .hero-line-inner {
   gap: 2px;
 }
 
+.svc-selector-heading {
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+}
+
 .svc-selector-btn {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  min-height: 36px;
-  padding: 7px 4px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 4px;
   border: 0;
   background: transparent;
   text-align: left;
@@ -4874,7 +4881,7 @@ html[data-hero-prep="1"] .hero-line-inner {
   color: var(--accent);
 }
 
-.svc-thesis-slide p {
+.svc-thesis-slide p:not(.svc-thesis-heading) {
   margin: 0;
   font-family: var(--font-sans);
   font-size: clamp(13px, 1.04vw, 14.5px);
@@ -4998,6 +5005,10 @@ html[data-hero-prep="1"] .hero-line-inner {
   object-fit: cover;
 }
 
+.svc-visual-surface.is-contain img {
+  object-fit: contain;
+}
+
 /* Bottom Progress Track — clear of floating WhatsApp button at bottom-right */
 .services-progress-strip {
   display: flex;
@@ -5030,6 +5041,131 @@ html[data-hero-prep="1"] .hero-line-inner {
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--text-muted);
+}
+
+/* Compact Desktop / Small Laptop Heights (leaves taller screens unchanged) */
+@media (min-width: 960px) and (max-height: 740px) {
+  .services-sticky-frame {
+    top: 68px;
+    height: calc(100svh - 76px);
+    min-height: 0;
+  }
+
+  .services-frame-inner {
+    gap: clamp(8px, 1.4vh, 14px);
+  }
+
+  .services-top-bar {
+    padding-bottom: 10px;
+  }
+
+  .services-eyebrow {
+    margin-bottom: 4px;
+  }
+
+  .services-display-heading span {
+    font-size: clamp(30px, 4.4vh, 42px);
+  }
+
+  .services-left-rail {
+    gap: clamp(10px, 1.8vh, 16px);
+  }
+
+  .svc-selector-list {
+    gap: 0;
+  }
+
+  .svc-selector-btn {
+    min-height: 28px;
+    padding: 4px 4px;
+  }
+
+  .svc-selector-name {
+    font-size: clamp(13px, 1.15vw, 15px);
+    line-height: 1.22;
+  }
+
+  .svc-thesis-slide {
+    gap: 7px;
+  }
+
+  .svc-thesis-heading {
+    font-size: clamp(20px, 2.8vh, 27px);
+  }
+
+  .svc-thesis-slide p:not(.svc-thesis-heading) {
+    font-size: clamp(12.5px, 0.98vw, 13.5px);
+    line-height: 1.44;
+  }
+
+  .svc-thesis-foot {
+    gap: 6px;
+    margin-top: 0;
+  }
+
+  .svc-discuss-cta {
+    min-height: 28px;
+    padding-block: 3px;
+  }
+
+  .svc-stage-deck {
+    --svc-deck-h: clamp(260px, 50vh, 420px);
+  }
+
+  .services-progress-strip {
+    padding-top: 4px;
+  }
+}
+
+@media (min-width: 960px) and (max-height: 655px) {
+  .services-sticky-frame {
+    top: 64px;
+    height: calc(100svh - 72px);
+  }
+
+  .services-frame-inner {
+    gap: 8px;
+  }
+
+  .services-top-bar {
+    padding-bottom: 8px;
+  }
+
+  .services-display-heading {
+    flex-direction: row;
+    gap: 0.24em;
+  }
+
+  .services-display-heading span {
+    font-size: clamp(28px, 4.6vh, 38px);
+    line-height: 0.94;
+  }
+
+  .services-left-rail {
+    gap: 10px;
+  }
+
+  .svc-selector-btn {
+    min-height: 26px;
+    padding: 3px 4px;
+  }
+
+  .svc-thesis-slide {
+    gap: 6px;
+  }
+
+  .svc-thesis-heading {
+    font-size: clamp(19px, 3vh, 24px);
+  }
+
+  .svc-thesis-slide p:not(.svc-thesis-heading) {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .svc-stage-deck {
+    --svc-deck-h: clamp(250px, 54vh, 370px);
+  }
 }
 
 /* Mobile / Compact Tablet Explorer Defaults */
@@ -5092,7 +5228,7 @@ html[data-hero-prep="1"] .hero-line-inner {
 
 .svc-mob-runway {
   position: relative;
-  height: 186svh;
+  height: 210svh;
 }
 
 .svc-mob-sticky {
