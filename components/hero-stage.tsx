@@ -17,8 +17,8 @@ export function HeroStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const gridBgRef = useRef<HTMLDivElement>(null);
   const eyebrowEnterRef = useRef<HTMLDivElement>(null);
-  const metaRef = useRef<HTMLSpanElement>(null);
-  const displayTypeRef = useRef<HTMLHeadingElement>(null);
+  const metaRef = useRef<HTMLHeadingElement>(null);
+  const displayTypeRef = useRef<HTMLParagraphElement>(null);
   const buildLineRef = useRef<HTMLSpanElement>(null);
   const differentLineRef = useRef<HTMLSpanElement>(null);
   const copyLockupRef = useRef<HTMLDivElement>(null);
@@ -799,12 +799,12 @@ export function HeroStage() {
         <div className="container hero-layout-grid">
           <div className="hero-editorial-stack">
             <div ref={eyebrowEnterRef} className="hero-eyebrow-enter">
-              <span ref={metaRef} className="hero-studio-eyebrow">
+              <h1 ref={metaRef} className="hero-studio-eyebrow">
                 WEBSITES, MOBILE APPS &amp; CUSTOM SOFTWARE · DUBAI, UAE
-              </span>
+              </h1>
             </div>
 
-            <h1 ref={displayTypeRef} className="hero-build-different">
+            <p ref={displayTypeRef} className="hero-build-different">
               <span className="hero-line-mask">
                 <span ref={buildLineRef} className="hero-line-inner">
                   BUILD
@@ -815,7 +815,7 @@ export function HeroStage() {
                   DIFFERENT.
                 </span>
               </span>
-            </h1>
+            </p>
 
             <div ref={copyLockupRef} className="hero-commercial-lockup">
               <p ref={claimRef} className="hero-claim-line">
