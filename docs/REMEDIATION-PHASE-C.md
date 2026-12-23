@@ -8,7 +8,7 @@ Final pre-launch SEO, Open Graph, GEO/AEO, accessibility, security/caching, mobi
 | --- | --- | --- |
 | **`RB-01`** | **Closed** | Owner-approved `Dr.Plus Home Healthcare Hero.png` active as optimized WebP variants; minor angled-frame `"Profele"` tab label accepted at intended display size. |
 | **`RB-02`** | **Closed** | Owner-approved `Dr.Plus Team HRM Application Showcase.png` active; mockup spelling edits tracked strictly as optional post-launch cosmetic updates. |
-| **`RB-03`** | **Closed** | Sakura Labs commercial showcase and character artwork usage confirmed by owner (`2026-12-16`). |
+| **`RB-03`** | **Closed** | Sakura Labs commercial showcase and character artwork usage confirmed by owner (`2026-12-16`). Project later removed from the site on `2026-12-23`. |
 | **`RB-04`** | **Closed** | Web3Forms key configured; submission, dashboard receipt, and email delivery to `sales@duotek.ae` confirmed by project owner (`2026-12-16`); dark autofill styling fixed in Phase B. Post-deploy live-domain smoke test moved to [POST-LAUNCH-CHECKLIST.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/POST-LAUNCH-CHECKLIST.md). |
 | **`RB-05` / `AUD-01`** | **Closed** | Created dedicated `1200×630` brand Open Graph card at [og-software.jpg](file:///Users/nadeerep/my_projects/software.duotek-web/public/images/og-software.jpg), updated absolute OG & Twitter URLs, deleted legacy `og-parent.jpg`, and verified exported `index.html` + `out/images/`. |
 | **`RB-06`** | **Closed** | Privacy Policy dark redesign & `public/` asset cleanup verified in [REMEDIATION-PHASE-A.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/REMEDIATION-PHASE-A.md). |

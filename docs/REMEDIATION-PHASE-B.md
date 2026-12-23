@@ -6,7 +6,7 @@ Completed performance optimization, DOM consolidation, dead-code removal, browse
 
 - **Closed — `RB-01` (Dr. Plus Home Healthcare)**: Corrected `Dr.Plus Home Healthcare Hero.png` (`1672×941`) activated into `public/projects/drplus-healthcare.webp`, `-960.webp`, and `-mobile.webp`; minor `"Profele"` tab label inside angled mockup frames accepted by owner as a cosmetic imperfection at intended display size ([SELECTED-WORK.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/SELECTED-WORK.md#L42)).
 - **Closed — `RB-02` (Dr Plus Team)**: Existing `Dr.Plus Team HRM Application Showcase.png` accepted by owner at intended website display size; remaining spelling edits tracked as optional post-launch cosmetic improvements ([SELECTED-WORK.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/SELECTED-WORK.md#L43)).
-- **Closed — `RB-03` (Sakura Labs)**: Commercial showcase and anime character artwork usage rights confirmed by the project owner ([SELECTED-WORK.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/SELECTED-WORK.md#L44)).
+- **Closed — `RB-03` (Sakura Labs)**: Commercial showcase and anime character artwork usage rights confirmed by the project owner ([SELECTED-WORK.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/SELECTED-WORK.md#L43)). Project later removed from the site on `2026-12-23`.
 - **Closed — `RB-06` (`/privacy/` & Asset Cleanup)**: Resolved and verified in [REMEDIATION-PHASE-A.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/REMEDIATION-PHASE-A.md).
 - **Verified Clean — FinoVision**: `Finovision Clarity Across Every Part-2.png` (`1870×841`) confirmed with `AED 0` estimated corporate tax and zero typos.
 - **Closed — `RB-04` (Web3Forms & Email Delivery)**:

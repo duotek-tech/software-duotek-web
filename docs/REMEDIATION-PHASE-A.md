@@ -34,7 +34,7 @@ Completed targeted remediation of responsive collisions, internal legal/error pa
 ### Removed or Moved Out of `public/`
 - **Removed third-party & unrelated PNGs**: `public/images/Tevvit Business Dashboard Laptop Mockup.png` (`1,390.8 KB`), `public/images/Tevvit Mobile Dashboard Overview.png` (`1,457.8 KB`), `public/images/Aurora Interiors Monitor Showcase.png` (`1,176.2 KB`).
 - **Removed deprecated concept/hardware WebPs**: `public/images/concept-alcove-*.webp` (`4`), `public/images/concept-coffee-*.webp` (`4`), `public/images/concept-hero-*.webp` (`4`), `public/images/concept-vernacular-*.webp` (`4`), `public/images/hero-approved/*.webp` (`9`), `public/images/hero-hardware-*.webp` (`3`), `public/images/duotek-service-*.webp` (`2`), `public/images/duotek-studio-hero.webp`, `public/images/hero-mobile-concept-cover.webp`, `public/images/hero-panel-studio.webp`, `public/images/hero-web-concept-screen.webp`, `public/icons/duotek-logo.webp`, and `.DS_Store`.
-- **Moved to `assets/projects-originals/`**: `Sakura Labs Neon Tech Showcase-1.png`, `Dr.Plus Team HRM Application Showcase.png`, `Finovision Clarity Across Every Part-2.png`, and `Dr.Plus Home Healthcare Hero.png` (`1.88 MB`, replacing deleted/superseded `Dr.Plus Healthcare App Showcase.png`).
+- **Moved to `assets/projects-originals/`**: `Sakura Labs Neon Tech Showcase-1.png` (later removed from the site on `2026-12-23`), `Dr.Plus Team HRM Application Showcase.png`, `Finovision Clarity Across Every Part-2.png`, and `Dr.Plus Home Healthcare Hero.png` (`1.88 MB`, replacing deleted/superseded `Dr.Plus Healthcare App Showcase.png`).
 
 ### Before-and-After Export Size (`out/`)
 - **Before Phase A (`out/`)**: **`17.81 MB`** (`18,670,273` bytes est. from measured `17.8054 MiB`)
@@ -69,7 +69,7 @@ Tested in headless Chrome (`0` console errors, `0` uncaught exceptions, `0` fail
 - **Closed in Phase A / Owner Sign-Off (`2026-12-16`)**:
   - **`RB-01` (Dr. Plus Home Healthcare)**: Corrected asset activated (`Dr.Plus Home Healthcare Hero.png` → `drplus-healthcare*.webp`); minor `"Profele"` tab label accepted as cosmetic imperfection.
   - **`RB-02` (Dr Plus Team)**: Existing artwork accepted at intended display size; remaining typos tracked as optional cosmetic improvement.
-  - **`RB-03` (Sakura Labs)**: Owner commercial & artwork permission confirmed.
+  - **`RB-03` (Sakura Labs)**: Owner commercial & artwork permission confirmed. Project later removed from the site on `2026-12-23`.
   - **`RB-06` (`/privacy/` & Asset Cleanup)**: Privacy Policy page rebuilt (`AUD-02`, `AUD-11`) and `14.19 MB` of unused/`Tevvit` assets pruned from `public/` (`AUD-03`).
 - **Closed — `RB-04` (Web3Forms & `sales@duotek.ae`)**: Submission, Web3Forms dashboard receipt, and email delivery to `sales@duotek.ae` all confirmed by project owner (`2026-12-16`); production-domain live form verification moved to [POST-LAUNCH-CHECKLIST.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/POST-LAUNCH-CHECKLIST.md).
 - **Phase B & C Optimizations**: Completed and documented in [REMEDIATION-PHASE-B.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/REMEDIATION-PHASE-B.md) and [REMEDIATION-PHASE-C.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/REMEDIATION-PHASE-C.md).
