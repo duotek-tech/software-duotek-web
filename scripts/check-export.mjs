@@ -49,7 +49,7 @@ if (!html.includes('"@type":"OfferCatalog"') || !html.includes('"@type":"Breadcr
 if (!html.includes("https://software.duotek.ae/images/og-software.jpg")) {
   throw new Error("Static export HTML is missing dedicated https://software.duotek.ae/images/og-software.jpg metadata");
 }
-if (!html.includes("Custom websites, mobile apps, e-commerce and business software in Dubai and the UAE. Part of Duotek Group.")) {
+if (!html.includes("Custom websites, mobile apps, e-commerce and business software in Dubai and across the UAE. Part of Duotek Group.")) {
   throw new Error("Static export HTML is missing shortened Open Graph / Twitter description");
 }
 const llmsBuf = await readFile(path.join(root, "llms.txt"));
