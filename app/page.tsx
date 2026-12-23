@@ -8,13 +8,13 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Websites, Mobile Apps & Software Dubai | Duotek Software",
   description:
-    "Duotek Software engineers custom websites, iOS & Android mobile apps, e-commerce stores and business software in Dubai and the UAE—part of Duotek Group.",
+    "Duotek Software engineers custom websites, iOS & Android mobile apps, e-commerce stores and business software in Dubai and across the UAE—part of Duotek Group.",
   alternates: { canonical: site.url },
   robots: { index: true, follow: true },
   openGraph: {
     title: "Websites, Mobile Apps & Software Dubai | Duotek Software",
     description:
-      "Custom websites, mobile apps, e-commerce and business software in Dubai and the UAE. Part of Duotek Group.",
+      "Custom websites, mobile apps, e-commerce and business software in Dubai and across the UAE. Part of Duotek Group.",
     url: site.url,
     siteName: site.name,
     locale: "en_AE",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Websites, Mobile Apps & Software Dubai | Duotek Software",
     description:
-      "Custom websites, mobile apps, e-commerce and business software in Dubai and the UAE. Part of Duotek Group.",
+      "Custom websites, mobile apps, e-commerce and business software in Dubai and across the UAE. Part of Duotek Group.",
     images: [site.ogImage],
   },
   icons: { icon: "/favicon.ico", apple: "/icons/apple-touch-icon.png" },
@@ -114,7 +114,7 @@ const structuredData = {
       url: site.url,
       name: "Websites, Mobile Apps & Software Dubai | Duotek Software",
       description:
-        "Duotek Software engineers custom websites, iOS & Android mobile apps, e-commerce stores and business software in Dubai and the UAE—part of Duotek Group.",
+        "Duotek Software engineers custom websites, iOS & Android mobile apps, e-commerce stores and business software in Dubai and across the UAE—part of Duotek Group.",
       isPartOf: { "@id": `${site.url}#website` },
       about: { "@id": `${site.url}#organization` },
       primaryImageOfPage: {

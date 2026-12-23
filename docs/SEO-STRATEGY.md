@@ -1,13 +1,13 @@
 # SEO Strategy & Technical Verification (`software.duotek.ae`)
 
-Commercial keyword research, on-page optimization, technical static-export verification, and Schema.org structured data specification for Duotek Software in Dubai and the UAE.
+Commercial keyword research, on-page optimization, technical static-export verification, and Schema.org structured data specification for Duotek Software in Dubai and across the UAE.
 
 ## 1. Strategic Positioning
 
 Duotek Software operates as the dedicated digital product and software engineering division of **Duotek Group** (`DUOTEK Information Technologies LLC`, based in Dubai, UAE) at `https://software.duotek.ae/`.  
 Unlike single-channel web design agencies, Duotek Software delivers websites, iOS & Android mobile applications, e-commerce stores, and custom business software. All metadata, copy, and structured data were realigned in Phase C to reflect all three commercial pillars accurately without altering the editorial `BUILD DIFFERENT.` hero headline.
 
-## 2. Commercial Keyword Research (Dubai & UAE)
+## 2. Commercial Keyword Research (Dubai and across the UAE)
 
 Based on live web SERP analysis for UAE software and web development service buyers (strictly distinguishing observed active market search phrasing from broader suggested opportunities—without fabricated search volume, keyword difficulty, or traffic numbers):
 
@@ -28,7 +28,7 @@ Based on live web SERP analysis for UAE software and web development service buy
 | Signal | Phase C Implementation (`out/index.html` Verified) |
 | --- | --- |
 | **Page Title** | `Websites, Mobile Apps & Software Dubai \| Duotek Software` (56 characters — covers Websites, Mobile Apps, Custom Software, Dubai, and Brand concisely without SERP truncation) |
-| **Meta Description** | `Duotek Software engineers custom websites, iOS & Android mobile apps, e-commerce stores and business software in Dubai and the UAE—part of Duotek Group.` (154 characters — accurate commercial summary spanning mobile apps, custom software, e-commerce, Dubai/UAE, and parent relationship) |
+| **Meta Description** | `Duotek Software engineers custom websites, iOS & Android mobile apps, e-commerce stores and business software in Dubai and across the UAE—part of Duotek Group.` (159 characters — accurate commercial summary spanning mobile apps, custom software, e-commerce, Dubai/UAE, and parent relationship) |
 | **Open Graph & Twitter Cards (`AUD-01` / `RB-05`)** | Dedicated `1200×630` card generated at [og-software.jpg](file:///Users/nadeerep/my_projects/software.duotek-web/public/images/og-software.jpg) matching the approved hero identity; referenced via absolute URL `https://software.duotek.ae/images/og-software.jpg`. Obsolete `og-parent.jpg` deleted. |
 | **Canonical & Indexability** | Homepage: `https://software.duotek.ae/` (`index, follow`). Privacy Policy ([privacy/index.html](file:///Users/nadeerep/my_projects/software.duotek-web/app/privacy/page.tsx)): canonical `https://software.duotek.ae/privacy/` with `noindex, follow` (non-commercial legal notice kept out of organic search competition). `404.html`: `noindex, nofollow`. |
 | **Heading Hierarchy (`H1`–`H3`)** | Single `H1` (`BUILD DIFFERENT.`), sequential `H2` chapter titles (`WHAT WE BUILD.`, `FROM IDEA TO EXPERIENCE.`, `BUILT FOR THE REAL WORLD.`, `CREATIVE THINKING. SERIOUS ENGINEERING.`, `QUESTIONS. ANSWERED.`, `LET'S BUILD WHAT'S NEXT.`), sr-only footer `H2` landmark heading + `H3` footer utility columns (`AUD-14`), semantic `H3` project names, capabilities, process stages, and FAQ questions. |
