@@ -1,5 +1,5 @@
 :HL["/_next/static/css/20e81b420e6b5094.css","style"]
-:HL["/_next/static/css/c7dc2011706b9d6a.css","style"]
+:HL["/_next/static/css/442700493ad26e9b.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"privacy","h":96,"c":"$Q2"}]]
-0:{"b":"xWV1bZ5qRBKn_8A59UcUJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"0XTfBxU_6DhE7a5_CsrRF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

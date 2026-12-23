@@ -14,9 +14,8 @@
 
 ## Selected Work & Attribution
 - [FinoVision (Duotek Project)](https://www.finovision.net/) - Corporate website and interactive UAE Corporate Tax & VAT calculator
-- [Sakura Labs (Engineering Team Portfolio)](https://sakuralabs.in/) - Creative agency website
-- [Dr. Plus Home Healthcare (Engineering Team Portfolio)](https://software.duotek.ae/#work) - Patient-facing home healthcare mobile application (iOS & Android)
-- [Dr Plus Team (Engineering Team Portfolio)](https://software.duotek.ae/#work) - Healthcare workforce management & HRMS mobile application (iOS & Android)
+- [Dr. Plus Home Healthcare (Built by our software engineer)](https://software.duotek.ae/#work) - Patient-facing home healthcare mobile application (iOS & Android)
+- [Dr Plus Team (Built by our software engineer)](https://software.duotek.ae/#work) - Healthcare workforce management & HRMS mobile application (iOS & Android)
 
 ## Pages
 - [Homepage](https://software.duotek.ae/)
