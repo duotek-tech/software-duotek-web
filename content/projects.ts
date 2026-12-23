@@ -1,6 +1,6 @@
-export type ProjectAttribution = "Duotek Project" | "Engineering Team Portfolio";
+export type ProjectAttribution = "Duotek Project" | "Built by our software engineer";
 
-export type ProjectLayout = "featured" | "pair" | "concluding";
+export type ProjectLayout = "featured" | "pair";
 
 export interface ProjectAction {
   kind: "website" | "app-store" | "google-play";
@@ -30,28 +30,28 @@ export interface ProjectItem {
 
 export const projects: readonly ProjectItem[] = [
   {
-    id: "sakura-labs",
+    id: "finovision",
     number: "01",
-    name: "Sakura Labs",
-    category: "Creative Website Development",
+    name: "FinoVision",
+    category: "Corporate Website Development",
     description:
-      "An expressive digital agency website combining interactive service presentations, responsive design and modern web engineering.",
-    attribution: "Engineering Team Portfolio",
+      "A financial services website featuring responsive business information, service discovery and an interactive UAE Corporate Tax & VAT calculator.",
+    attribution: "Duotek Project",
     layout: "featured",
-    image: "/projects/sakura-labs.webp",
-    imageMedium: "/projects/sakura-labs-960.webp",
-    imageMobile: "/projects/sakura-labs-mobile.webp",
+    image: "/projects/finovision.webp",
+    imageMedium: "/projects/finovision-960.webp",
+    imageMobile: "/projects/finovision-mobile.webp",
     width: 1870,
     height: 841,
     mobileWidth: 900,
-    mobileHeight: 694,
-    alt: "Sakura Labs creative agency website displayed across laptop and smartphone interfaces",
+    mobileHeight: 664,
+    alt: "FinoVision corporate financial services website and UAE Corporate Tax & VAT calculator displayed across desktop and mobile",
     actions: [
       {
         kind: "website",
         label: "Visit Website",
-        ariaLabel: "Visit Sakura Labs website (opens in a new tab)",
-        href: "https://sakuralabs.in/",
+        ariaLabel: "Visit FinoVision website (opens in a new tab)",
+        href: "https://www.finovision.net/",
       },
     ],
   },
@@ -62,7 +62,7 @@ export const projects: readonly ProjectItem[] = [
     category: "Mobile Application Development",
     description:
       "A patient-facing healthcare application providing access to home healthcare services, service discovery and booking functionality.",
-    attribution: "Engineering Team Portfolio",
+    attribution: "Built by our software engineer",
     layout: "pair",
     image: "/projects/drplus-healthcare.webp",
     imageMedium: "/projects/drplus-healthcare-960.webp",
@@ -94,7 +94,7 @@ export const projects: readonly ProjectItem[] = [
     category: "Workforce Management & HRMS",
     description:
       "A healthcare workforce management application supporting attendance, shift scheduling, leave requests and payslip access.",
-    attribution: "Engineering Team Portfolio",
+    attribution: "Built by our software engineer",
     layout: "pair",
     image: "/projects/drplus-team.webp",
     imageMedium: "/projects/drplus-team-960.webp",
@@ -116,32 +116,6 @@ export const projects: readonly ProjectItem[] = [
         label: "Google Play",
         ariaLabel: "Get Dr Plus Team on Google Play (opens in a new tab)",
         href: "https://play.google.com/store/apps/details?id=com.drplus.staff",
-      },
-    ],
-  },
-  {
-    id: "finovision",
-    number: "04",
-    name: "FinoVision",
-    category: "Corporate Website Development",
-    description:
-      "A financial services website featuring responsive business information, service discovery and an interactive UAE Corporate Tax & VAT calculator.",
-    attribution: "Duotek Project",
-    layout: "concluding",
-    image: "/projects/finovision.webp",
-    imageMedium: "/projects/finovision-960.webp",
-    imageMobile: "/projects/finovision-mobile.webp",
-    width: 1870,
-    height: 841,
-    mobileWidth: 900,
-    mobileHeight: 664,
-    alt: "FinoVision corporate financial services website and UAE Corporate Tax & VAT calculator displayed across desktop and mobile",
-    actions: [
-      {
-        kind: "website",
-        label: "Visit Website",
-        ariaLabel: "Visit FinoVision website (opens in a new tab)",
-        href: "https://www.finovision.net/",
       },
     ],
   },

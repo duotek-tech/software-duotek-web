@@ -20,6 +20,7 @@ interface ServiceVisualSpec {
   height: number;
   alt: string;
   fit?: "cover" | "contain";
+  caption?: string;
 }
 
 const SERVICE_VISUALS: readonly ServiceVisualSpec[] = [
@@ -93,6 +94,7 @@ const SERVICE_VISUALS: readonly ServiceVisualSpec[] = [
     height: 941,
     alt: "Three smartphones showing a home healthcare app with services, home and booking screens",
     fit: "contain",
+    caption: "Dr. Plus app, built by our software engineer",
   },
 ];
 
@@ -132,18 +134,23 @@ function ServiceVisualSurface({
   eager?: boolean;
 }) {
   return (
-    <div className={`svc-visual-surface${visual.fit === "contain" ? " is-contain" : ""}`}>
-      <img
-        src={visual.srcSmall}
-        srcSet={`${visual.srcSmall} ${visual.smallWidth}w, ${visual.src} ${visual.width}w`}
-        sizes="(max-width: 767px) 92vw, (max-width: 1200px) 48vw, 660px"
-        width={visual.width}
-        height={visual.height}
-        alt={visual.alt}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-      />
-    </div>
+    <figure className={`svc-visual-figure${visual.caption ? " has-caption" : ""}`}>
+      <div className={`svc-visual-surface${visual.fit === "contain" ? " is-contain" : ""}`}>
+        <img
+          src={visual.srcSmall}
+          srcSet={`${visual.srcSmall} ${visual.smallWidth}w, ${visual.src} ${visual.width}w`}
+          sizes="(max-width: 767px) 92vw, (max-width: 1200px) 48vw, 660px"
+          width={visual.width}
+          height={visual.height}
+          alt={visual.alt}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </div>
+      {visual.caption && (
+        <figcaption className="svc-visual-caption">{visual.caption}</figcaption>
+      )}
+    </figure>
   );
 }
 

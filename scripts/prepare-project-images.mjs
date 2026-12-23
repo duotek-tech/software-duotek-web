@@ -9,11 +9,6 @@ const outDir = path.join(root, "public/projects");
 
 const specs = [
   {
-    source: "Sakura Labs Neon Tech Showcase-1.png",
-    slug: "sakura-labs",
-    mobileCrop: { left: 745, top: 0, width: 1090, height: 841 },
-  },
-  {
     source: "Dr.Plus Home Healthcare Hero.png",
     slug: "drplus-healthcare",
     mobileCrop: { left: 560, top: 30, width: 1085, height: 890 },

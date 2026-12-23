@@ -19,10 +19,11 @@ for (const text of [
   "WEBSITES, MOBILE APPS &amp; CUSTOM SOFTWARE · DUBAI, UAE",
   "Duotek Software is the web, mobile app and custom software development team of Duotek Group. We design and build digital products for businesses in Dubai and across the UAE.",
   "Duotek International LLC",
-  "Sakura Labs",
+  "FinoVision",
   "Dr. Plus Home Healthcare",
   "Dr Plus Team",
-  "FinoVision",
+  "Built by our software engineer",
+  "Dr. Plus app, built by our software engineer",
   "SERIOUS ENGINEERING.",
   "Will I own the website or software after development?",
   "START SOMETHING GREAT",
@@ -69,15 +70,43 @@ if (html.includes("og-parent.jpg")) {
 if (html.includes("lh3.googleusercontent.com") || html.includes("fonts.googleapis.com")) {
   throw new Error("Temporary Google-hosted image or font URL found in production HTML");
 }
+if (/sakura/i.test(html) || /sakura/i.test(llmsText)) {
+  throw new Error("Removed Sakura Labs reference found in exported HTML or llms.txt");
+}
+
+async function assertNoSakuraInOut(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (/sakura/i.test(entry.name)) {
+      throw new Error(`Removed Sakura asset found in build output: ${path.join(dir, entry.name)}`);
+    }
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await assertNoSakuraInOut(full);
+    } else if (/\.(html|txt|xml|js|css|json)$/i.test(entry.name)) {
+      const content = await readFile(full, "utf8");
+      if (/sakura/i.test(content)) {
+        throw new Error(`Removed Sakura reference found in build output file: ${full}`);
+      }
+    }
+  }
+}
+await assertNoSakuraInOut(root);
 
 const privacyHtml = await readFile(path.join(root, "privacy/index.html"), "utf8");
 if (!privacyHtml.includes("Privacy Policy | Duotek Software") || !privacyHtml.includes("PRIVACY")) {
   throw new Error("Privacy page static export missing updated Privacy Policy identity");
 }
+if (/sakura/i.test(privacyHtml)) {
+  throw new Error("Removed Sakura Labs reference found in exported privacy/index.html");
+}
 
 const notFoundHtml = await readFile(path.join(root, "404.html"), "utf8");
 if (!notFoundHtml.includes("PAGE NOT") || !notFoundHtml.includes("FOUND.")) {
   throw new Error("404 static export missing unified editorial identity");
+}
+if (/sakura/i.test(notFoundHtml)) {
+  throw new Error("Removed Sakura Labs reference found in exported 404.html");
 }
 
 const source = await readFile("lib/analytics.ts", "utf8");
@@ -94,7 +123,7 @@ if (urls.length !== 1 || urls[0] !== "https://software.duotek.ae/") {
 // Verify active project WebP assets & reject raw PNGs
 const projectDir = path.join(root, "projects");
 const projectFiles = await readdir(projectDir);
-const requiredProjectAssets = ["sakura-labs", "drplus-healthcare", "drplus-team", "finovision"].flatMap((slug) => [
+const requiredProjectAssets = ["drplus-healthcare", "drplus-team", "finovision"].flatMap((slug) => [
   `${slug}.webp`,
   `${slug}-960.webp`,
   `${slug}-mobile.webp`,
@@ -102,6 +131,10 @@ const requiredProjectAssets = ["sakura-labs", "drplus-healthcare", "drplus-team"
 const missingProjectAssets = requiredProjectAssets.filter((name) => !projectFiles.includes(name));
 if (missingProjectAssets.length) {
   throw new Error(`Optimized project WebP files are missing from out/projects: ${missingProjectAssets.join(", ")}`);
+}
+const forbiddenProjectAssets = projectFiles.filter((name) => /sakura/i.test(name));
+if (forbiddenProjectAssets.length) {
+  throw new Error(`Removed Sakura assets must not be exported to out/projects: ${forbiddenProjectAssets.join(", ")}`);
 }
 const rawProjectPngs = projectFiles.filter((name) => name.toLowerCase().endsWith(".png"));
 if (rawProjectPngs.length) {
