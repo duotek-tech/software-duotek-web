@@ -1,15 +1,15 @@
 # Duotek Software
 
-> Digital product and software engineering division of Duotek Group in Dubai, United Arab Emirates.
+> Software division of Duotek Group in Dubai, United Arab Emirates. Designs and builds custom software, iOS and Android apps, websites and e-commerce stores for businesses in Dubai and across the UAE.
 
 ## Identity
-- [Duotek Software](https://software.duotek.ae/) - Digital engineering division of Duotek International LLC
+- [Duotek Software](https://software.duotek.ae/) - Software division operating under Duotek International LLC
 - [Duotek Group (Parent Company)](https://duotek.ae/) - Parent technology group based in Dubai, UAE
 - [Start a Project / Contact](https://software.duotek.ae/#enquiry) - sales@duotek.ae | +971 50 504 9838
 
 ## Core Capabilities
-- [Services Overview](https://software.duotek.ae/#services) - Website Design & Development, Business & Corporate Websites, E-commerce Development, Custom Software & Web Applications (portals, booking systems, internal tools, CRM/ERP/payment integrations), Website Redesign, Website Maintenance & Support, Mobile App Development (iOS & Android)
-- [Delivery Process](https://software.duotek.ae/#process) - Discover, Design, Develop, Launch
+- [Services Overview](https://software.duotek.ae/#services) - Custom Software Development (web applications, portals, booking systems, internal tools, CRM/ERP/payment integrations), Mobile App Development (iOS & Android), Business & Corporate Websites, Website Design & Development, E-commerce Development, Website Redesign, Website Maintenance & Support
+- [Delivery Process](https://software.duotek.ae/#process) - Discover, Design, Develop, Launch & Support
 - [Frequently Asked Questions](https://software.duotek.ae/#faq) - Pricing, timelines, redesign, mobile apps, SEO foundations, custom software, support and ownership
 
 ## Selected Work & Attribution
