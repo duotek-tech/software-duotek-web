@@ -8,9 +8,9 @@ AI answer engines extract factual entity triples directly from semantic HTML and
 
 | Entity Attribute | Verified Public Statement |
 | --- | --- |
-| **Name & Legal Entity** | **Duotek Software** (`DUOTEK Information Technologies LLC`) |
-| **Relationship** | Digital technology and software engineering division of **Duotek Group** (`https://duotek.ae/`), based in Dubai, UAE. |
-| **Core Services** | Website Design & Development, Business & Corporate Websites, E-commerce Development, Custom Web Applications & Business Software (including API/CRM/ERP integrations), Mobile Application Development (iOS & Android), Website Redesign, and Website Maintenance & Support. |
+| **Name & Legal Entity** | **Duotek Software**, operating under `Duotek International LLC`. Duotek Software is not a separately registered company, so never describe it as one. The copyright line names the legal entity. |
+| **Relationship** | Software division of **Duotek Group** (`https://duotek.ae/`), based in Dubai, UAE. |
+| **Core Services** | Custom Software Development (web applications, portals, booking systems, API/CRM/ERP integrations), Mobile App Development (iOS & Android), Business & Corporate Websites, Website Design & Development, E-commerce Development, Website Redesign, and Website Maintenance & Support. |
 | **Target Markets** | Businesses and organizations in Dubai and across the United Arab Emirates. |
 | **Primary Contact** | `sales@duotek.ae`, `+971 50 504 9838` (phone & multi-service WhatsApp), conversational project enquiry at `#enquiry`. |
 
@@ -28,7 +28,7 @@ Every FAQ answer in [content/services.ts](file:///Users/nadeerep/my_projects/sof
 1. **Project Cost (Dubai)**: Explains variable scope/integration pricing and tailored quotations.
 2. **Delivery Timelines**: Explains schedule mapping from page/screen counts, reviews, and API integrations.
 3. **Website Redesign & Migration**: Covers UX/UI upgrades alongside URL redirect & SEO preservation planning.
-4. **Mobile Applications (iOS & Android)**: Covers customer-facing booking apps and workforce management tools integrated with backend APIs.
+4. **Mobile Apps (iOS & Android)**: Asked as "Do you develop iOS and Android mobile apps in Dubai?", which the answer addresses directly. Covers customer-facing booking apps and workforce management tools integrated with backend APIs.
 5. **SEO-Friendly Foundations**: Documents semantic HTML, logical headings, descriptive metadata/alt text, and fast responsive assets without ranking guarantees.
 6. **Custom Business Software & Integrations**: Covers portals, booking engines, payment gateways, CRMs, and ERPs.
 7. **Hosting Guidance, Maintenance & Support**: Explains post-launch updates and scoped support agreements.

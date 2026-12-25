@@ -27,13 +27,13 @@ Complete technical specification for the Stage 06 conversational Project Enquiry
 
 ## 2. Editorial Footer ([footer-section.tsx](file:///Users/nadeerep/my_projects/software.duotek-web/components/footer-section.tsx))
 
-- **Opening Bar**: Duotek Software mark + `DUBAI · UNITED ARAB EMIRATES` + `Good things start with a conversation.` + circular `#enquiry` anchor button.
+- **Opening Statement**: `Good things start with a conversation.`
 - **Navigation & Contact Groups**:
-  - `Explore`: Services (`#services`), Our Work (`#work`), Process (`#process`), About (`#why-duotek`), FAQ (`#faq`).
+  - `Explore`: Process (`#process`), Our work (`#work`), Services (`#services`), About (`#why-duotek`), FAQ (`#faq`).
   - `Connect`: `mailto:sales@duotek.ae`, `tel:+971505049838`, `WhatsApp`, `Instagram`, `Facebook`.
   - `Company`: `Duotek Group` (`https://duotek.ae/`), `Privacy Policy` (`/privacy/`), `Dubai, UAE`.
-- **Brand Typography**: Responsive full-width `DUOTEK` display wordmark (`Mona Sans Variable` `900`) over burnt-orange letterspaced `SOFTWARE` sub-label.
-- **Legal & Control Row**: Copyright notice, Duotek Group attribution, and accessible `Back to top` button honoring `prefers-reduced-motion: reduce`.
+- **Brand Typography**: Responsive full-width `DUOTEK` wordmark in one quiet grey, reaching both edges of the footer.
+- **Legal & Control Row**: Copyright notice, Duotek Group attribution, and a `Back to top` link; smooth scrolling is off under `prefers-reduced-motion: reduce`.
 
 ## 3. Release Status (`RB-04` — Closed)
 

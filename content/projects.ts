@@ -91,7 +91,7 @@ export const projects: readonly ProjectItem[] = [
     id: "dr-plus-team",
     number: "03",
     name: "Dr Plus Team",
-    category: "Workforce Management & HRMS",
+    category: "Workforce Management & HRMS App",
     description:
       "A healthcare workforce management application supporting attendance, shift scheduling, leave requests and payslip access.",
     attribution: "Built by our software engineer",

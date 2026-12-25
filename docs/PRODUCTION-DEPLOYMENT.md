@@ -60,6 +60,6 @@ The existing workflow (`Build and publish Hostinger static site`) enforces stric
 1. Confirm clean `main` push at `https://github.com/duotek-tech/software-duotek-web`.
 2. In GitHub → **Actions** → **Build and publish Hostinger static site** → **Run workflow** (`Branch: main`, check **`approve_production = true`**).
 3. Wait for all CI checks (`lint`, `typecheck`, `prepare:images`, `build`, `check:export`, publish to `production`) to pass green.
-4. Inspect `origin/production` commit on GitHub to confirm it contains `index.html`, `.htaccess`, `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `RELEASE.txt`, `privacy/`, `images/`, `services/`, `projects/`, `icons/`, and `_next/` — and zero source files (`assets/`, `components/`, `app/`, `.env*`).
+4. Inspect `origin/production` commit on GitHub to confirm it contains `index.html`, `.htaccess`, `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `RELEASE.txt`, `privacy/`, `images/`, `services/`, `projects/`, `film/`, `icons/`, and `_next/` — and zero source files (`assets/`, `components/`, `app/`, `.env*`).
 5. Trigger manual **Deploy** in Hostinger hPanel specifically inside **`software.duotek.ae` → Advanced → Git** (`production` branch).
 6. Execute the complete verification in [POST-LAUNCH-CHECKLIST.md](file:///Users/nadeerep/my_projects/software.duotek-web/docs/POST-LAUNCH-CHECKLIST.md).

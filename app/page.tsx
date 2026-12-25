@@ -1,20 +1,30 @@
 import type { Metadata } from "next";
-import { ConsentBanner, Enquiry, FAQ, FloatingWhatsApp, Footer, Header, Why, Work } from "@/components/site-interactions";
-import { Hero, Process, Services } from "@/components/creative-experience";
+import { AboutSection } from "@/components/about-section";
+import { EnquirySection } from "@/components/enquiry-section";
+import { FaqSection } from "@/components/faq-section";
+import { FilmHero } from "@/components/film-hero";
+import { FooterSection } from "@/components/footer-section";
+import { MotionLayer } from "@/components/motion-layer";
+import { ServicesSection } from "@/components/services-section";
+import { SiteHeader } from "@/components/site-header";
+import { ConsentBanner, FloatingWhatsApp } from "@/components/site-interactions";
+import { WorkSection } from "@/components/work-section";
 import { site } from "@/config/site";
 import { faqs, services } from "@/content/services";
 import "./globals.css";
 
+const TITLE = "Software, App & Web Development Dubai | Duotek Software";
+const DESCRIPTION =
+  "Duotek Software builds custom software, iOS & Android apps, websites and online stores for businesses in Dubai and across the UAE. Part of Duotek Group.";
+
 export const metadata: Metadata = {
-  title: "Websites, Mobile Apps & Software Dubai | Duotek Software",
-  description:
-    "Duotek Software engineers custom websites, iOS & Android mobile apps, e-commerce stores and business software in Dubai and across the UAE—part of Duotek Group.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: site.url },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Websites, Mobile Apps & Software Dubai | Duotek Software",
-    description:
-      "Custom websites, mobile apps, e-commerce and business software in Dubai and across the UAE. Part of Duotek Group.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: site.url,
     siteName: site.name,
     locale: "en_AE",
@@ -25,15 +35,14 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Duotek Software — BUILD DIFFERENT. Websites, Mobile Apps and Custom Software in Dubai.",
+        alt: "Duotek Software: We build the software your company runs on. Software, mobile app and website development in Dubai.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Websites, Mobile Apps & Software Dubai | Duotek Software",
-    description:
-      "Custom websites, mobile apps, e-commerce and business software in Dubai and across the UAE. Part of Duotek Group.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: [site.ogImage],
   },
   icons: { icon: "/favicon.ico", apple: "/icons/apple-touch-icon.png" },
@@ -72,7 +81,7 @@ const structuredData = {
       },
       image: site.ogImage,
       description:
-        "Digital product and software engineering division of Duotek Group in Dubai, UAE, designing and engineering websites, mobile applications, e-commerce storefronts and custom business software.",
+        "Software division of Duotek Group in Dubai, UAE. Designs and builds custom software, iOS and Android apps, websites and e-commerce stores for businesses across the UAE.",
       email: site.email,
       telephone: site.phone,
       areaServed: [
@@ -112,9 +121,8 @@ const structuredData = {
       "@type": "WebPage",
       "@id": `${site.url}#webpage`,
       url: site.url,
-      name: "Websites, Mobile Apps & Software Dubai | Duotek Software",
-      description:
-        "Duotek Software engineers custom websites, iOS & Android mobile apps, e-commerce stores and business software in Dubai and across the UAE—part of Duotek Group.",
+      name: TITLE,
+      description: DESCRIPTION,
       isPartOf: { "@id": `${site.url}#website` },
       about: { "@id": `${site.url}#organization` },
       primaryImageOfPage: {
@@ -165,5 +173,22 @@ const structuredData = {
 };
 
 export default function Home() {
- return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData)}}/><Header/><main><Hero/><Services/><Process/><Work/><Why/><FAQ/><Enquiry/></main><Footer/><FloatingWhatsApp/><ConsentBanner/></>;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <SiteHeader />
+      <main>
+        <FilmHero />
+        <WorkSection />
+        <ServicesSection />
+        <AboutSection />
+        <FaqSection />
+        <EnquirySection />
+      </main>
+      <FooterSection />
+      <FloatingWhatsApp />
+      <ConsentBanner />
+      <MotionLayer />
+    </>
+  );
 }

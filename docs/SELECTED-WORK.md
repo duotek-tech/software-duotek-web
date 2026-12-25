@@ -5,9 +5,10 @@ Implementation specification, verified destinations, asset pipeline, and mandato
 ## 1. Architecture & Components
 
 - **Data source**: [projects.ts](file:///Users/nadeerep/my_projects/software.duotek-web/content/projects.ts)
-- **Component**: [work-showcase.tsx](file:///Users/nadeerep/my_projects/software.duotek-web/components/work-showcase.tsx) (exported as `Work` via [site-interactions.tsx](file:///Users/nadeerep/my_projects/software.duotek-web/components/site-interactions.tsx))
-- **Styling**: `#work.work-section` in [globals.css](file:///Users/nadeerep/my_projects/software.duotek-web/app/globals.css)
-- **Motion**: Natural vertical scroll using GSAP ScrollTrigger masked image reveals (`clipPath` + transform) and gentle heading/metadata entrances, with full immediate visibility under `prefers-reduced-motion: reduce`.
+- **Component**: [work-section.tsx](../components/work-section.tsx)
+- **Styling**: the "Work" part of [globals.css](file:///Users/nadeerep/my_projects/software.duotek-web/app/globals.css)
+- **Motion**: Cards stick and stack on screens 900px and wider that are at least 600px tall; the covered card shrinks and dims ([motion-layer.tsx](../components/motion-layer.tsx)). Elsewhere they scroll normally. They do not shrink or dim under `prefers-reduced-motion: reduce`.
+- **Artwork used**: the page shows the `-mobile.webp` crops at every size, because the full-width versions have headlines baked in that repeat the card copy.
 - **Analytics & Accessibility**: Preserves `portfolio_view` intersection tracking (`data-project-name`), semantic `<article>` landmarks, meaningful alt attributes, and external `target="_blank" rel="noopener noreferrer"` links positioned outside the artwork.
 - **Navigation Note**: `Explore All Projects` is intentionally omitted until a dedicated portfolio archive destination is approved.
 

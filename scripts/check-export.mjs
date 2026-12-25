@@ -14,26 +14,28 @@ if (gscVerification !== "google-site-verification: google813758c08800d8a7.html")
 
 const html = await readFile(path.join(root, "index.html"), "utf8");
 for (const text of [
-  "BUILD",
-  "DIFFERENT.",
-  "WEBSITES, MOBILE APPS &amp; CUSTOM SOFTWARE · DUBAI, UAE",
-  "Duotek Software is the web, mobile app and custom software development team of Duotek Group. We design and build digital products for businesses in Dubai and across the UAE.",
+  "company runs on.",
+  "Build different.",
+  "Software, mobile app &amp; website development in Dubai, UAE",
+  "Duotek designs and builds customer portals, booking systems, mobile apps and websites for businesses in Dubai and across the UAE.",
   "Duotek International LLC",
   "FinoVision",
   "Dr. Plus Home Healthcare",
   "Dr Plus Team",
   "Built by our software engineer",
   "Dr. Plus app, built by our software engineer",
-  "SERIOUS ENGINEERING.",
+  "Our software development process",
+  "Mobile apps and websites, built for the real world.",
+  "Software, app and web development services",
   "Will I own the website or software after development?",
-  "START SOMETHING GREAT",
+  "Software, app and website FAQs",
+  "build your software.",
   "Good things start with a conversation.",
   "DUOTEK",
   "Website Design &amp; Development",
   "Business &amp; Corporate Websites",
-  "Custom Software &amp; Web Applications",
+  "Custom Software Development",
   "Mobile App Development",
-  "01 / 07",
 ]) {
   if (!html.includes(text)) {
     throw new Error(`Export is missing expected content: ${text}`);
@@ -49,8 +51,8 @@ if (!html.includes('"@type":"OfferCatalog"') || !html.includes('"@type":"Breadcr
 if (!html.includes("https://software.duotek.ae/images/og-software.jpg")) {
   throw new Error("Static export HTML is missing dedicated https://software.duotek.ae/images/og-software.jpg metadata");
 }
-if (!html.includes("Custom websites, mobile apps, e-commerce and business software in Dubai and across the UAE. Part of Duotek Group.")) {
-  throw new Error("Static export HTML is missing shortened Open Graph / Twitter description");
+if (!html.includes("Duotek Software builds custom software, iOS &amp; Android apps, websites and online stores for businesses in Dubai and across the UAE. Part of Duotek Group.")) {
+  throw new Error("Static export HTML is missing the shared page, Open Graph and Twitter description");
 }
 const llmsBuf = await readFile(path.join(root, "llms.txt"));
 const llmsText = llmsBuf.toString("utf8");
@@ -139,6 +141,23 @@ if (forbiddenProjectAssets.length) {
 const rawProjectPngs = projectFiles.filter((name) => name.toLowerCase().endsWith(".png"));
 if (rawProjectPngs.length) {
   throw new Error(`Unoptimized source PNGs must not be exported to out/projects: ${rawProjectPngs.join(", ")}`);
+}
+
+// Verify the opening film: three encodes, plus the stills that stand in for it
+const filmFiles = await readdir(path.join(root, "film"));
+const requiredFilmAssets = [
+  "skyline-wide-1080.mp4",
+  "skyline-wide-720.mp4",
+  "skyline-tall-720.mp4",
+  "still-night-wide.webp",
+  ...["open", "discover", "design", "develop", "launch", "close"].flatMap((beat) => [
+    `still-${beat}-wide.webp`,
+    `still-${beat}-tall.webp`,
+  ]),
+];
+const missingFilmAssets = requiredFilmAssets.filter((name) => !filmFiles.includes(name));
+if (missingFilmAssets.length) {
+  throw new Error(`Film assets missing from out/film: ${missingFilmAssets.join(", ")}`);
 }
 
 // Verify active service WebP assets

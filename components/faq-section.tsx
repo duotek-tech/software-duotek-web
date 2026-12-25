@@ -35,20 +35,30 @@ export function FaqSection() {
   };
 
   return (
-    <section className="faq-section" id="faq" aria-labelledby="faq-heading">
-      <div className="container">
-        <header className="faq-header">
-          <div className="faq-header-title">
-            <span className="eyebrow">05 — GOOD TO KNOW</span>
-            <h2 id="faq-heading">
-              QUESTIONS.
-              <br />
-              <em>ANSWERED.</em>
-            </h2>
+    <section className="faq section" id="faq" aria-labelledby="faq-heading">
+      <div className="container faq-layout">
+        <header className="faq-header" data-reveal>
+          <h2 id="faq-heading">Software, app and website FAQs</h2>
+          <p>Cost, timelines, ownership and support, before we start building.</p>
+          <div className="faq-actions">
+            <a
+              className="btn btn-light"
+              href="#enquiry"
+              onClick={() => track("start_project_click", { cta_location: "faq" })}
+            >
+              <span>Ask us directly</span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <a
+              className="btn btn-ghost"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("whatsapp_click", { cta_location: "faq" })}
+            >
+              WhatsApp
+            </a>
           </div>
-          <p className="faq-header-sub">
-            Everything you need to know before we start building.
-          </p>
         </header>
 
         <div className="faq-accordion" role="presentation">
@@ -76,9 +86,6 @@ export function FaqSection() {
                     onClick={() => handleToggle(i)}
                     onKeyDown={(e) => handleKeyDown(e, i)}
                   >
-                    <span className="faq-num" aria-hidden="true">
-                      {num}
-                    </span>
                     <span className="faq-question-text">{question}</span>
                     <span className="faq-toggle-icon" aria-hidden="true">
                       <span className="faq-bar-h" />
@@ -92,6 +99,7 @@ export function FaqSection() {
                   role="region"
                   aria-labelledby={triggerId}
                   className="faq-panel"
+                  inert={!isOpen}
                 >
                   <div className="faq-panel-inner">
                     <p>{answer}</p>
@@ -100,33 +108,6 @@ export function FaqSection() {
               </div>
             );
           })}
-        </div>
-
-        <div className="faq-closing">
-          <div className="faq-closing-copy">
-            <strong>Still have a question?</strong>
-            <span>Speak directly with our team.</span>
-          </div>
-          <div className="faq-closing-actions">
-            <a
-              className="faq-talk-link"
-              href="#enquiry"
-              onClick={() => track("start_project_click", { cta_location: "faq" })}
-            >
-              <span>Let&apos;s talk</span>
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            <a
-              className="faq-wa-link"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("whatsapp_click", { cta_location: "faq" })}
-            >
-              <span>WhatsApp</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </div>
         </div>
       </div>
     </section>

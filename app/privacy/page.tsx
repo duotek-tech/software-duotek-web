@@ -59,7 +59,6 @@ export default function PrivacyPage() {
       <main className="legal-page">
         <article className="container legal-article" aria-labelledby="privacy-heading">
           <header className="legal-header">
-            <span className="eyebrow">LEGAL · PRIVACY POLICY</span>
             <h1 id="privacy-heading">
               PRIVACY
               <br />
@@ -110,7 +109,7 @@ export default function PrivacyPage() {
               This Privacy Policy describes current website behaviour. Contact Duotek for questions or requests
               concerning information submitted to the company.
             </p>
-            <Link className="hero-btn-primary legal-back-btn" href="/">
+            <Link className="btn btn-primary" href="/">
               <ArrowLeft size={16} aria-hidden="true" />
               <span>Back to homepage</span>
             </Link>

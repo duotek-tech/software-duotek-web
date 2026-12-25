@@ -4,8 +4,8 @@ Commercial keyword research, on-page optimization, technical static-export verif
 
 ## 1. Strategic Positioning
 
-Duotek Software operates as the dedicated digital product and software engineering division of **Duotek Group** (`DUOTEK Information Technologies LLC`, based in Dubai, UAE) at `https://software.duotek.ae/`.  
-Unlike single-channel web design agencies, Duotek Software delivers websites, iOS & Android mobile applications, e-commerce stores, and custom business software. All metadata, copy, and structured data were realigned in Phase C to reflect all three commercial pillars accurately without altering the editorial `BUILD DIFFERENT.` hero headline.
+Duotek Software operates as the dedicated digital product and software engineering division of **Duotek Group** (`Duotek International LLC`, based in Dubai, UAE) at `https://software.duotek.ae/`.  
+Unlike single-channel web design agencies, Duotek Software delivers websites, iOS & Android mobile applications, e-commerce stores, and custom business software. All metadata, copy, and structured data were realigned in Phase C to reflect all three commercial pillars accurately without altering the editorial `BUILD DIFFERENT.` line, which now closes the opening film.
 
 ## 2. Commercial Keyword Research (Dubai and across the UAE)
 
@@ -27,11 +27,11 @@ Based on live web SERP analysis for UAE software and web development service buy
 
 | Signal | Phase C Implementation (`out/index.html` Verified) |
 | --- | --- |
-| **Page Title** | `Websites, Mobile Apps & Software Dubai \| Duotek Software` (56 characters — covers Websites, Mobile Apps, Custom Software, Dubai, and Brand concisely without SERP truncation) |
-| **Meta Description** | `Duotek Software engineers custom websites, iOS & Android mobile apps, e-commerce stores and business software in Dubai and across the UAE—part of Duotek Group.` (159 characters — accurate commercial summary spanning mobile apps, custom software, e-commerce, Dubai/UAE, and parent relationship) |
+| **Page Title** | `Software, App & Web Development Dubai \| Duotek Software` (55 characters; leads with software, then apps, web, Dubai and the brand) |
+| **Meta Description** | `Duotek Software builds custom software, iOS & Android apps, websites and online stores for businesses in Dubai and across the UAE. Part of Duotek Group.` (152 characters). One constant in `app/page.tsx` feeds the page, Open Graph, Twitter and `WebPage` descriptions. |
 | **Open Graph & Twitter Cards (`AUD-01` / `RB-05`)** | Dedicated `1200×630` card generated at [og-software.jpg](file:///Users/nadeerep/my_projects/software.duotek-web/public/images/og-software.jpg) matching the approved hero identity; referenced via absolute URL `https://software.duotek.ae/images/og-software.jpg`. Obsolete `og-parent.jpg` deleted. |
 | **Canonical & Indexability** | Homepage: `https://software.duotek.ae/` (`index, follow`). Privacy Policy ([privacy/index.html](file:///Users/nadeerep/my_projects/software.duotek-web/app/privacy/page.tsx)): canonical `https://software.duotek.ae/privacy/` with `noindex, follow` (non-commercial legal notice kept out of organic search competition). `404.html`: `noindex, nofollow`. |
-| **Heading Hierarchy (`H1`–`H3`)** | Single `H1` (`BUILD DIFFERENT.`), sequential `H2` chapter titles (`WHAT WE BUILD.`, `FROM IDEA TO EXPERIENCE.`, `BUILT FOR THE REAL WORLD.`, `CREATIVE THINKING. SERIOUS ENGINEERING.`, `QUESTIONS. ANSWERED.`, `LET'S BUILD WHAT'S NEXT.`), sr-only footer `H2` landmark heading + `H3` footer utility columns (`AUD-14`), semantic `H3` project names, capabilities, process stages, and FAQ questions. |
+| **Heading Hierarchy (`H1`–`H3`)** | Single `H1` (`Software, mobile app & website development in Dubai, UAE`), sequential `H2` chapter titles that name their subject (`Our software development process` for screen readers, `Mobile apps and websites, built for the real world.`, `Software, app and web development services`, `Why Duotek` for screen readers, `Software, app and website FAQs`, `Let's build your software.`), sr-only footer `H2` landmark heading + `H3` footer utility columns (`AUD-14`), semantic `H3` project names, capabilities, process stages, and FAQ questions. |
 | **Visuals & Alt Attributes** | Purely decorative background mockups use `alt=""` inside `aria-hidden` stages; meaningful portfolio and service showcases use descriptive domain-specific `alt` text (`FinoVision`, `Dr. Plus Home Healthcare`, `Dr Plus Team`). |
 | **Primary Copy Representation** | Hero subcopy, FAQ items 01/04/06, Selected Work (`Dr. Plus Home Healthcare`, `Dr Plus Team`, `FinoVision`), Enquiry chips (`Mobile Application Development`, `Custom Software / Web Applications`), and default WhatsApp message represent web, mobile, and software equally. |
 
@@ -41,7 +41,7 @@ Verified directly against compiled static output (`out/`):
 
 - **Server-Rendered Critical Content**: Hero H1, subcopy, all 6 service titles/descriptions, all 4 process stages, all 3 projects, all 4 capability groups, all 8 FAQs, and enquiry intro copy render directly into static HTML (`out/index.html`) without waiting for client JavaScript.
 - **`robots.txt`**: `Allow: /` with explicit `Sitemap: https://software.duotek.ae/sitemap.xml`. Zero blocking of CSS, JS, fonts, or images.
-- **`sitemap.xml`**: Contains `https://software.duotek.ae/` cleanly (`lastmod: 2026-12-16`). Trailing slash configuration matches `trailingSlash: true` in [next.config.ts](file:///Users/nadeerep/my_projects/software.duotek-web/next.config.ts) and Apache rewrite rules in [public/.htaccess](file:///Users/nadeerep/my_projects/software.duotek-web/public/.htaccess).
+- **`sitemap.xml`**: Contains `https://software.duotek.ae/` cleanly (`lastmod: 2026-12-25`). Trailing slash configuration matches `trailingSlash: true` in [next.config.ts](file:///Users/nadeerep/my_projects/software.duotek-web/next.config.ts) and Apache rewrite rules in [public/.htaccess](file:///Users/nadeerep/my_projects/software.duotek-web/public/.htaccess).
 - **HTTPS & Canonical Host Redirects**: Configured in `.htaccess` (`301` redirect forcing `https://software.duotek.ae`), isolated strictly to `software.duotek.ae` without altering parent `duotek.ae`.
 - **Google Search Console Verification (`software.duotek.ae` Only)**: Verified via static HTML ownership file [google813758c08800d8a7.html](file:///Users/nadeerep/my_projects/software.duotek-web/public/google813758c08800d8a7.html) (`google-site-verification: google813758c08800d8a7.html`), exported verbatim to `out/google813758c08800d8a7.html` and guarded on every build by [check-export.mjs](file:///Users/nadeerep/my_projects/software.duotek-web/scripts/check-export.mjs) so future releases preserve Search Console ownership cleanly.
 - **Custom 404 Handling**: `ErrorDocument 404 /404.html` renders styled dark-theme `out/404.html`.
@@ -50,9 +50,9 @@ Verified directly against compiled static output (`out/`):
 
 Verified in [app/page.tsx](file:///Users/nadeerep/my_projects/software.duotek-web/app/page.tsx) and exported `out/index.html`:
 
-- **`Organization` (`#organization`)**: `Duotek Software`, `legalName: DUOTEK Information Technologies LLC`, official logo ImageObject (`/icons/duotek-mark.png`), `og-software.jpg` image, `areaServed` (Dubai & United Arab Emirates), `contactPoint` (`sales`), verified `sameAs` links, `parentOrganization` (`Duotek Group`), and `hasOfferCatalog`.
+- **`Organization` (`#organization`)**: `Duotek Software`, `legalName: Duotek International LLC`, official logo ImageObject (`/icons/duotek-mark.png`), `og-software.jpg` image, `areaServed` (Dubai & United Arab Emirates), `contactPoint` (`sales`), verified `sameAs` links, `parentOrganization` (`Duotek Group`), and `hasOfferCatalog`.
 - **`WebSite` (`#website`) & `WebPage` (`#webpage`)**: Linked cleanly to `Organization` and `primaryImageOfPage`.
 - **`BreadcrumbList` (`#breadcrumb`)**: Canonical homepage trail.
-- **`OfferCatalog` (`#offer-catalog`) & 8 `Service` nodes**: Covers all 6 visible web services **plus** `Mobile Application Development` (iOS & Android) and `Custom Software Development & API Integrations`, matching visible Hero, FAQ, Selected Work, and Enquiry content 1-to-1.
+- **`OfferCatalog` (`#offer-catalog`) & 7 `Service` nodes**: Generated from `services` in `content/services.ts`, so names and descriptions always match the visible service list.
 - **`FAQPage` (`#faq`)**: Dynamically mapped directly from `faqs` in [content/services.ts](file:///Users/nadeerep/my_projects/software.duotek-web/content/services.ts) so visible accordion text and JSON-LD never drift.
 - *Disclosure*: Structured data improves machine readability and does not guarantee rich search results. Zero fabricated reviews, ratings, pricing tiers, street addresses, or founding dates are emitted.

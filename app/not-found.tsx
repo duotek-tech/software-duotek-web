@@ -16,7 +16,6 @@ export default function NotFound() {
       <SiteHeader internalPage />
       <main className="not-found-stage">
         <div className="container not-found-inner">
-          <span className="eyebrow">404 · PAGE NOT FOUND</span>
           <h1>
             PAGE NOT
             <br />
@@ -26,11 +25,11 @@ export default function NotFound() {
             The address may have moved, changed, or is no longer available on software.duotek.ae.
           </p>
           <div className="not-found-actions">
-            <Link href="/" className="hero-btn-primary">
+            <Link href="/" className="btn btn-primary">
               <ArrowLeft size={16} aria-hidden="true" />
               <span>Return to homepage</span>
             </Link>
-            <Link href="/#enquiry" className="hero-btn-outline">
+            <Link href="/#enquiry" className="btn btn-ghost">
               <span>Start a project</span>
             </Link>
           </div>

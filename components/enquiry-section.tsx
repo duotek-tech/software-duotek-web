@@ -195,18 +195,14 @@ export function EnquirySection() {
   }
 
   return (
-    <section className="enquiry-section" id="enquiry" aria-labelledby="enquiry-heading">
-      <div className="container">
-        <header className="enquiry-header">
-          <span className="eyebrow">06 — START SOMETHING GREAT</span>
-          <h2 id="enquiry-heading">
-            LET&apos;S BUILD
-            <br />
-            <em>WHAT&apos;S NEXT.</em>
-          </h2>
-          <p className="enquiry-sub">
-            Have an idea, a challenge or something bigger in mind? Tell us about it—whether it&apos;s a website,
-            mobile application, e-commerce storefront or custom business software.
+    <section className="enquiry" id="enquiry" aria-labelledby="enquiry-heading">
+      <div className="enquiry-scene" aria-hidden="true" />
+      <div className="container enquiry-layout">
+        <header className="enquiry-header" data-reveal>
+          <h2 id="enquiry-heading">Let&apos;s build your software.</h2>
+          <p>
+            Have an idea, a challenge or something bigger in mind? Tell us about it, whether it&apos;s a website, mobile
+            application, e&#8209;commerce storefront or custom business software.
           </p>
         </header>
 
@@ -221,7 +217,7 @@ export function EnquirySection() {
             </p>
             <button
               type="button"
-              className="enquiry-reset-btn"
+              className="btn btn-ghost"
               onClick={() => {
                 startedRef.current = false;
                 submittingRef.current = false;
@@ -233,7 +229,7 @@ export function EnquirySection() {
           </div>
         ) : (
           <form
-            className="enquiry-conversational-form"
+            className="enquiry-form"
             onSubmit={handleSubmit}
             onFocusCapture={markFormStarted}
             noValidate
@@ -421,7 +417,7 @@ export function EnquirySection() {
               </p>
 
               <button
-                className="enquiry-submit-btn"
+                className="btn btn-primary enquiry-submit"
                 type="submit"
                 disabled={status === "sending"}
               >
@@ -437,29 +433,26 @@ export function EnquirySection() {
         )}
 
         {/* Integrated alternative contact bar */}
-        <div className="enquiry-direct-row">
-          <div className="enquiry-direct-copy">
-            <strong>Prefer a conversation?</strong>
-            <span>Connect directly with our Dubai team.</span>
-          </div>
+        <div className="enquiry-direct" data-reveal>
+          <p>
+            <strong>Prefer a conversation?</strong> Connect directly with our Dubai team.
+          </p>
           <div className="enquiry-direct-links">
             <a
-              className="enquiry-direct-link is-wa"
+              className="btn btn-ghost"
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { cta_location: "enquiry" })}
             >
               <span>WhatsApp</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             <a
-              className="enquiry-direct-link"
+              className="btn btn-ghost"
               href={`mailto:${site.email}`}
               onClick={() => track("email_click", { cta_location: "enquiry" })}
             >
               <span>{site.email}</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
         </div>
