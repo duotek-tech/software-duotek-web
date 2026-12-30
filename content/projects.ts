@@ -35,7 +35,7 @@ export const projects: readonly ProjectItem[] = [
     name: "FinoVision",
     category: "Corporate Website Development",
     description:
-      "A financial services website featuring responsive business information, service discovery and an interactive UAE Corporate Tax & VAT calculator.",
+      "A financial services website featuring responsive business information, service discovery and an interactive panel that illustrates UAE corporate tax and VAT.",
     attribution: "Duotek Project",
     layout: "featured",
     image: "/projects/finovision.webp",
@@ -45,7 +45,7 @@ export const projects: readonly ProjectItem[] = [
     height: 841,
     mobileWidth: 900,
     mobileHeight: 664,
-    alt: "FinoVision corporate financial services website and UAE Corporate Tax & VAT calculator displayed across desktop and mobile",
+    alt: "FinoVision corporate financial services website with its interactive UAE tax and VAT panel, displayed across desktop and mobile",
     actions: [
       {
         kind: "website",
