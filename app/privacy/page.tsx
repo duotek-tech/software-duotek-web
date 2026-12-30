@@ -33,7 +33,7 @@ const POLICY_ITEMS = [
   {
     num: "01",
     title: "Information submitted through this website",
-    body: "When you send a project enquiry, you may provide your name, optional company name, email address, optional telephone number, selected services and project requirements. The form uses Web3Forms to transmit your enquiry to Duotek. Do not include passwords, access credentials or sensitive personal information.",
+    body: "When you send a project enquiry, you may provide your name, optional company name, email address, optional telephone number, selected services and project requirements. The form uses Web3Forms to transmit your enquiry to Duotek. Your enquiry is also saved in a Google Sheet that only the responsible Duotek staff can open. Do not include passwords, access credentials or sensitive personal information.",
   },
   {
     num: "02",
@@ -48,7 +48,7 @@ const POLICY_ITEMS = [
   {
     num: "04",
     title: "External services and links",
-    body: "Form submissions are processed through Web3Forms. Optional analytics is provided by Google. Links to WhatsApp, Instagram, Facebook and the Duotek Group website are governed by those services’ own privacy policies.",
+    body: "Form submissions are processed through Web3Forms and Google Sheets. Optional analytics is provided by Google. Links to WhatsApp, Instagram, Facebook and the Duotek Group website are governed by those services’ own privacy policies.",
   },
 ] as const;
 

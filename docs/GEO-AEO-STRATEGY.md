@@ -18,7 +18,7 @@ AI answer engines extract factual entity triples directly from semantic HTML and
 
 A critical GEO requirement is keeping portfolio credentials strictly truthful so answer engines never misattribute independent developer history as commissioned Duotek Group contracts:
 
-- **`Duotek Project`**: Explicitly attributed to *FinoVision* (`https://www.finovision.net/` — Corporate Website Development with interactive UAE Corporate Tax & VAT calculator).
+- **`Duotek Project`**: Explicitly attributed to *FinoVision* (`https://www.finovision.net/` — Corporate Website Development with an interactive panel that illustrates UAE corporate tax and VAT).
 - **`Built by our software engineer`**: Explicitly attributed to *Dr. Plus Home Healthcare* (iOS & Android patient app), and *Dr Plus Team* (iOS & Android workforce/HRMS app), representing verified prior engineering experience of our development team.
 
 ## 3. Answer-Ready FAQ Structure (AEO)

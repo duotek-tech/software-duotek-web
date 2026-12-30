@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { site, whatsappUrl } from "@/config/site";
 import { track } from "@/lib/analytics";
+import { deliverEnquiry } from "@/lib/enquiry-delivery";
 
 export const ENQUIRY_SERVICE_OPTIONS = [
   "Website Design & Development",
@@ -154,19 +155,14 @@ export function EnquirySection() {
       payload.set("phone", phone.trim() || "Not provided");
       payload.set("requirements", requirements.trim());
 
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: payload,
-        headers: { Accept: "application/json" },
+      await deliverEnquiry(payload, {
+        service: selectedServices.join(", "),
+        name: name.trim(),
+        company: company.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        message: requirements.trim().slice(0, 5000),
       });
-
-      const result = (await response.json()) as { success?: boolean; message?: string };
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "We could not send your enquiry right now. Please try again or contact us directly."
-        );
-      }
 
       track("generate_lead", {
         service_type: servicesLabel,
