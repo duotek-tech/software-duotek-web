@@ -60,16 +60,16 @@ export function ConsentBanner() {
       <div>
         <b>Privacy choices</b>
         <p>
-          Optional analytics help us understand website use. Enquiry forms work without analytics. Read our{" "}
+          We use cookies to understand how visitors use this website. Read our{" "}
           <a href="/privacy/">Privacy Policy</a>.
         </p>
       </div>
       <div>
         <button type="button" onClick={() => choose("rejected")}>
-          Essential only
+          Accept only essential
         </button>
         <button type="button" onClick={() => choose("accepted")}>
-          Allow analytics
+          Accept all cookies
         </button>
       </div>
     </aside>

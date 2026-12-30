@@ -33,7 +33,7 @@ const POLICY_ITEMS = [
   {
     num: "01",
     title: "Information submitted through this website",
-    body: "When you send a project enquiry, you may provide your name, optional company name, email address, optional telephone number, selected services and project requirements. The form uses Web3Forms to transmit your enquiry to Duotek. Your enquiry is also saved in a Google Sheet that only the responsible Duotek staff can open. Do not include passwords, access credentials or sensitive personal information.",
+    body: "When you send a project enquiry, you may provide your name, optional company name, email address, optional telephone number, selected services and project requirements. The form uses Web3Forms to transmit your enquiry to Duotek. Your enquiry is also saved in a Google Sheet that only the responsible Duotek staff can open, together with the page you used and the website that brought you here. Do not include passwords, access credentials or sensitive personal information.",
   },
   {
     num: "02",
@@ -43,7 +43,7 @@ const POLICY_ITEMS = [
   {
     num: "03",
     title: "Optional analytics",
-    body: "Google Analytics 4 is loaded only if you choose to allow analytics using the privacy choice on this website. If you choose essential only, the analytics script is not loaded. Your choice is stored in this browser using local storage.",
+    body: "Google Analytics 4 and its cookies are loaded only if you choose “Accept all cookies” in the message on this website. If you choose “Accept only essential”, the analytics script is not loaded. Your choice is stored in this browser using local storage.",
   },
   {
     num: "04",
