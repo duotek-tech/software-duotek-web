@@ -13,7 +13,7 @@
 - [Frequently Asked Questions](https://software.duotek.ae/#faq) - Pricing, timelines, redesign, mobile apps, SEO foundations, custom software, support and ownership
 
 ## Selected Work & Attribution
-- [FinoVision (Duotek Project)](https://www.finovision.net/) - Corporate website and interactive UAE Corporate Tax & VAT calculator
+- [FinoVision (Duotek Project)](https://www.finovision.net/) - Corporate website with an interactive panel that illustrates UAE corporate tax and VAT
 - [Dr. Plus Home Healthcare (Built by our software engineer)](https://software.duotek.ae/#work) - Patient-facing home healthcare mobile application (iOS & Android)
 - [Dr Plus Team (Built by our software engineer)](https://software.duotek.ae/#work) - Healthcare workforce management & HRMS mobile application (iOS & Android)
 
