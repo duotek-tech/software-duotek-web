@@ -58,7 +58,7 @@ export function FooterSection({ internalPage = false }: { internalPage?: boolean
         </p>
 
         <div className="footer-legal">
-          <span>© 2026 {site.legalName}. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</span>
           <span>Part of Duotek Group · Dubai, United Arab Emirates</span>
           <a href="#top">
             Back to top <ArrowUp size={14} aria-hidden="true" />
